@@ -30,6 +30,13 @@ SolPortal is live on Solana mainnet in beta. During the beta, each send or swap 
 - [Terms of Service](https://app.solportalwallet.com/terms.html)
 - [Privacy Policy](https://app.solportalwallet.com/privacy.html)
 
+## Guides
+
+- [How to Reclaim Rent SOL from Empty Token Accounts](https://solportalwallet.com/reclaim-sol-rent/)
+- [How to Remove Spam and Scam Tokens from Your Solana Wallet](https://solportalwallet.com/burn-spam-tokens-solana/)
+- [Free Solana Wallet Checker: Wallet X-ray](https://solportalwallet.com/solana-wallet-checker/)
+- [Liquid Staking on Solana with JitoSOL and mSOL](https://solportalwallet.com/solana-liquid-staking/)
+
 ## Optional
 
 - X: https://x.com/SolPortalWallet

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Reclaim Rent SOL from Empty Token Accounts · SolPortal</title>
+<meta name="description" content="Every empty token account in your Solana wallet holds about 0.002 SOL in rent. Here&#x27;s how to find them and get that SOL back.">
+<link rel="canonical" href="https://solportalwallet.com/reclaim-sol-rent/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SolPortal"><meta property="og:url" content="https://solportalwallet.com/reclaim-sol-rent/"><meta property="og:title" content="How to Reclaim Rent SOL from Empty Token Accounts"><meta property="og:description" content="Every empty token account in your Solana wallet holds about 0.002 SOL in rent. Here&#x27;s how to find them and get that SOL back."><meta property="og:image" content="https://solportalwallet.com/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@solportalwallet">
+<link rel="icon" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to Reclaim Rent SOL from Empty Token Accounts", "description": "Every empty token account in your Solana wallet holds about 0.002 SOL in rent. Here's how to find them and get that SOL back.", "url": "https://solportalwallet.com/reclaim-sol-rent/", "author": {"@type": "Organization", "name": "SolPortal", "url": "https://solportalwallet.com/"}, "publisher": {"@type": "Organization", "name": "SolPortal", "logo": {"@type": "ImageObject", "url": "https://solportalwallet.com/logo.jpg"}}, "datePublished": "2026-12-01", "dateModified": "2026-12-01"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much SOL is in each empty token account?", "acceptedAnswer": {"@type": "Answer", "text": "A standard SPL token account holds 0.00203928 SOL in rent. Token-2022 accounts with extensions can hold a little more."}}, {"@type": "Question", "name": "Is closing token accounts safe?", "acceptedAnswer": {"@type": "Answer", "text": "Closing an empty account only returns its rent deposit. If you receive that token again later, a new account is simply created."}}, {"@type": "Question", "name": "Do I need to connect my wallet to check?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wallet X-ray scans any public address read-only."}}]}]</script>
+<style>:root{--bg:#0a0907;--card:#16130e;--line:#2b2519;--txt:#f3ecdc;--mut:#a89d86;--gold:#e3bd6a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 600px at 75% -10%,#3a2a10 0%,transparent 60%),var(--bg);color:var(--txt);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}.w{max-width:760px;margin:0 auto;padding:0 22px}
+nav{border-bottom:1px solid var(--line);background:rgba(10,9,7,.78)}.bar{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:980px;margin:0 auto;padding:0 22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Cinzel",serif;font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none;color:var(--txt)}.brand img{width:36px;height:36px;border-radius:10px}
+.back{color:var(--mut);text-decoration:none;font-size:15px}
+.kicker{font-family:"Cinzel",serif;color:var(--gold);letter-spacing:.22em;font-size:13px;font-weight:600;margin-top:48px}
+h1{font-family:"Cinzel",serif;font-size:clamp(30px,5.5vw,48px);line-height:1.1;margin:12px 0 14px}
+h2{font-family:"Cinzel",serif;font-size:24px;margin:38px 0 8px}
+.lead{color:var(--mut);font-size:19px}p,li{color:#e4dccb}li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:26px 0}
+.box b{color:var(--gold)}
+.cta{display:inline-block;margin:10px 10px 0 0;background:var(--gold);color:#1a1206;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px}
+.cta.alt{background:transparent;color:var(--gold);border:1px solid #5a4a28}
+.faq h3{font-size:17px;margin:22px 0 4px;color:var(--txt)}.faq p{margin:0;color:var(--mut)}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 40px}.more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--txt);text-decoration:none;font-size:15px}
+.note{color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px;text-align:center;margin-top:40px}
+@media(max-width:620px){.more{grid-template-columns:1fr}}
+h1 em{color:var(--gold);font-style:normal}</style></head><body>
+<nav><div class="bar"><a class="brand" href="/"><img src="/logo.jpg" alt="">SOLPORTAL</a><a class="back" href="/">← Home</a></div></nav>
+<main class="w"><div class="kicker">RECLAIM RENT</div><h1>How to reclaim <em>rent SOL</em> from empty token accounts</h1>
+<p class="lead">Every token you've ever received, from airdrops and memecoins to spam, created a token account in your wallet. Each one locks up about 0.002 SOL as rent. Sell or send the token and the account stays behind, empty, still holding that SOL.</p>
+<div class="box"><b>Short answer:</b> close the empty token accounts and the rent comes straight back to your wallet. Scan any address free with Wallet X-ray to see how many you have, then close them in one tap with the SolPortal Incinerator.<br><a class="cta" href="https://app.solportalwallet.com/xray">Scan my wallet free</a><a class="cta alt" href="https://app.solportalwallet.com/">Open SolPortal</a></div>
+<h2>Why your SOL is stuck</h2>
+<p>Solana charges rent-exempt deposits for storing data on chain. A standard SPL token account is 165 bytes, which needs 0.00203928 SOL. That deposit isn't a fee. It's yours, and it's refunded when the account is closed. Most wallets never close empty accounts for you, so active traders often have dozens sitting idle.</p>
+<h2>How to get it back</h2>
+<ol><li><b>Check what's there.</b> Paste your address into <a href="https://app.solportalwallet.com/xray">Wallet X-ray</a>. It's read-only: no connecting, no signing. It lists empty accounts, dead tokens and roughly how much SOL you'd reclaim.</li>
+<li><b>Open the Incinerator</b> in SolPortal. It selects empty accounts and leftover dust and shows exactly what will be closed or burned.</li>
+<li><b>Confirm.</b> The accounts close and the rent lands back in your wallet in the same transaction.</li></ol>
+<p>Accounts that still hold tokens need those tokens burned first, which the Incinerator also handles. NFTs are never preselected, so you won't burn something valuable by accident.</p>
+<h2>FAQ</h2><div class="faq"><h3>How much SOL is in each empty token account?</h3><p>A standard SPL token account holds 0.00203928 SOL in rent. Token-2022 accounts with extensions can hold a little more.</p><h3>Is closing token accounts safe?</h3><p>Closing an empty account only returns its rent deposit. If you receive that token again later, a new account is simply created.</p><h3>Do I need to connect my wallet to check?</h3><p>No. Wallet X-ray scans any public address read-only.</p></div>
+<p class="note">SolPortal is a non-custodial wallet in mainnet beta: sends and swaps are capped at 0.5 SOL and SolPortal charges no fees during the beta. It has had an internal security pass; an independent security review is still pending.</p>
+<h2>More guides</h2><div class="more"><a href="/burn-spam-tokens-solana/">How to Remove Spam and Scam Tokens from Your Solana Wallet →</a><a href="/solana-wallet-checker/">Free Solana Wallet Checker: Wallet X-ray →</a><a href="/solana-liquid-staking/">Liquid Staking on Solana with JitoSOL and mSOL →</a></div></main>
+<footer><div class="w">© 2026 SolPortal · <a href="https://app.solportalwallet.com/terms.html">Terms</a> · <a href="https://app.solportalwallet.com/privacy.html">Privacy</a></div></footer>
+</body></html>
