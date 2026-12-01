@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://solportalwallet.com/sitemap.xml
+Disallow: /grant/
