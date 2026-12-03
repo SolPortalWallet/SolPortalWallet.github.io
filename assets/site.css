@@ -360,3 +360,5 @@ button{font:inherit}
 @keyframes haGlow{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes haDust{0%{opacity:.25;transform:translate(0,6px)}50%{opacity:1;transform:translate(-8px,-10px)}100%{opacity:.25;transform:translate(0,6px)}}
 @media(prefers-reduced-motion:reduce){.hero-art img,.ha-swirl,.ha-dust{animation:none!important}}
+
+.poweredby img.pb-wl{height:40px}
