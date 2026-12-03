@@ -328,3 +328,35 @@ button{font:inherit}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .feature:first-of-type{padding-top:var(--s2)}
+
+/* Header quick search */
+.qs{position:relative;flex:1;max-width:340px;margin:0 var(--s2);display:flex;align-items:center}
+.qs-i{flex:none;position:relative;z-index:1;margin:0 -28px 0 12px;color:var(--mut);pointer-events:none}
+.qs input{width:100%;height:40px;padding:0 12px 0 36px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--txt);font:500 14px/1 inherit;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,background .2s}
+.qs input::placeholder{color:var(--mut)}
+.qs input:focus{border-color:rgba(226,187,104,.55);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(226,187,104,.12)}
+.qs input::-webkit-search-cancel-button{-webkit-appearance:none}
+.qs-pop{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:300px;background:#121110;border:1px solid var(--line2);border-radius:16px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:60}
+.qs-pop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;color:var(--txt)}
+.qs-pop a:hover,.qs-pop a.on{background:rgba(226,187,104,.10)}
+.qs-pop a b{font-weight:600;font-size:14px}.qs-pop a span{font-size:12.5px;color:var(--mut)}
+.qs-pop .qs-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:8px 12px 4px}
+.qs-pop .qs-none{padding:12px;color:var(--mut);font-size:13.5px}
+@media(max-width:960px){.nav .bar{position:relative}.qs{position:static;margin:0 10px;max-width:none}.qs-pop{top:calc(100% - 4px);left:12px;right:12px;min-width:0}}
+@media(max-width:420px){.qs input{font-size:16px;height:40px;padding-left:32px}.qs input::placeholder{font-size:13.5px}.qs-i{margin:0 -26px 0 10px}.brand{font-size:17px}.nav .bar{gap:0}}
+
+/* Hero headline: keep "free SOL. Get it back." together */
+.h1 .gold{white-space:nowrap}
+@media(max-width:600px){.h1{font-size:clamp(30px,calc((100vw - 40px) / 9),52px)}.h1 .l2{white-space:nowrap;display:inline-block}}
+
+/* Hero art motion */
+.hero-art{overflow:hidden}
+.hero-art img{animation:haFloat 14s ease-in-out infinite;transform-origin:62% 50%;will-change:transform}
+.ha-swirl{position:absolute;left:62%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,rgba(255,214,140,.30) 18%,transparent 30% 46%,rgba(255,200,110,.24) 54%,transparent 66% 80%,rgba(255,226,160,.28) 88%,transparent 96%);-webkit-mask-image:radial-gradient(closest-side,transparent 18%,#000 42%,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,transparent 18%,#000 42%,#000 70%,transparent 100%);mix-blend-mode:screen;filter:blur(6px);animation:haSpin 16s linear infinite,haGlow 5s ease-in-out infinite;z-index:1;pointer-events:none}
+.ha-dust{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 30%,rgba(255,225,160,.9),transparent),radial-gradient(1.2px 1.2px at 28% 70%,rgba(255,225,160,.8),transparent),radial-gradient(2px 2px at 44% 18%,rgba(255,235,180,.9),transparent),radial-gradient(1.4px 1.4px at 58% 82%,rgba(255,225,160,.7),transparent),radial-gradient(1.8px 1.8px at 76% 22%,rgba(255,235,180,.9),transparent),radial-gradient(1.2px 1.2px at 88% 64%,rgba(255,225,160,.8),transparent),radial-gradient(1.6px 1.6px at 36% 46%,rgba(255,235,180,.8),transparent),radial-gradient(1.3px 1.3px at 92% 38%,rgba(255,225,160,.7),transparent);background-size:100% 100%;animation:haDust 9s ease-in-out infinite;mix-blend-mode:screen}
+@media(max-width:900px){.ha-swirl{left:62%;top:48%;width:52%}}
+@keyframes haFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.045) translateY(-6px)}}
+@keyframes haSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes haGlow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes haDust{0%{opacity:.25;transform:translate(0,6px)}50%{opacity:1;transform:translate(-8px,-10px)}100%{opacity:.25;transform:translate(0,6px)}}
+@media(prefers-reduced-motion:reduce){.hero-art img,.ha-swirl,.ha-dust{animation:none!important}}

@@ -21,3 +21,41 @@
   })});
   if(/Android/i.test(navigator.userAgent)){var a=document.querySelector('[data-t=and]');if(a)a.click()}
 })();
+
+/* Header quick search: guides + wallet/token address routing */
+(function(){
+  var f=document.querySelector('.qs');if(!f)return;
+  var inp=f.querySelector('input'),pop=f.querySelector('.qs-pop'),APP='https://app.solportalwallet.com';
+  var items=[];document.querySelectorAll('.panel .item').forEach(function(a){var b=a.querySelector('b'),s=a.querySelector('span');if(b)items.push({h:a.getAttribute('href'),t:b.textContent,d:s?s.textContent:''})});
+  var extra=[['Wallet X-ray','Free wallet safety scan',APP+'/xray'],['Token Check','Check a token before you swap',APP+'/token-check'],['Open SolPortal','Launch the wallet',APP]];
+  extra.forEach(function(e){if(!items.some(function(i){return i.t===e[0]}))items.push({h:e[2],t:e[0],d:e[1]})});
+  var seen={};items=items.filter(function(i){var k=i.t;if(seen[k])return false;seen[k]=1;return true});
+  var mq=window.matchMedia('(max-width:520px)'),ph=function(){inp.placeholder=mq.matches?'Search or paste':'Search or paste an address'};ph();mq.addEventListener&&mq.addEventListener('change',ph);
+  var isAddr=function(v){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)};
+  var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var links=[],sel=0;
+  function render(){
+    var v=inp.value.trim(),html='';links=[];
+    if(!v){pop.hidden=true;return}
+    if(isAddr(v)){var e=encodeURIComponent(v);
+      links=[[APP+'/xray?address='+e,'Scan as a wallet','Scam tokens and reclaimable SOL'],[APP+'/token-check?address='+e,'Check as a token','Liquidity, authorities, holders']];
+      html='<div class="qs-h">Solana address</div>';
+    }else{
+      var q=v.toLowerCase().split(/\s+/);
+      items.forEach(function(i){var s=(i.t+' '+i.d).toLowerCase();if(q.every(function(w){return s.indexOf(w)>-1}))links.push([i.h,i.t,i.d])});
+      links=links.slice(0,6);
+      html=links.length?'':'<div class="qs-none">No match. Try "rent", "swap" or paste an address.</div>';
+    }
+    sel=0;
+    html+=links.map(function(l,n){return '<a href="'+esc(l[0])+'" class="'+(n===0?'on':'')+'" role="option"><b>'+esc(l[1])+'</b><span>'+esc(l[2])+'</span></a>'}).join('');
+    pop.innerHTML=html;pop.hidden=false;
+  }
+  inp.addEventListener('input',render);inp.addEventListener('focus',render);
+  inp.addEventListener('keydown',function(e){
+    var as=pop.querySelectorAll('a');
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!as.length)return;e.preventDefault();as[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:as.length-1))%as.length;as[sel].classList.add('on')}
+    else if(e.key==='Escape'){pop.hidden=true;inp.blur()}
+  });
+  f.addEventListener('submit',function(e){e.preventDefault();if(links[sel])window.location.href=links[sel][0]});
+  document.addEventListener('click',function(e){if(!f.contains(e.target))pop.hidden=true});
+})();
