@@ -368,3 +368,27 @@ button{font:inherit}
 .promo.promo-hero .pflyer{top:10px}
 @media(max-width:900px){.promo.promo-hero{top:12px}}
 @media(max-width:640px){.promo.promo-hero{height:36px;width:calc(100% - 28px)}}
+
+/* ===== Contrast refresh (Dec 2026): warmer charcoal, visible dividers, banded sections ===== */
+:root{
+  --bg:#0f0e0c;--bg2:#161410;--surface:#1c1a16;--surface2:#23201b;
+  --line:rgba(255,236,200,.14);--line2:rgba(255,236,200,.24);
+  --txt2:#e2dccf;--mut:#b5ae9f;
+}
+html{background:var(--bg)}
+.nav{background:rgba(15,14,12,.86);border-bottom-color:var(--line2)}
+.trust{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust i,.card i{border:1px solid rgba(226,187,104,.22)}
+main>.section:nth-of-type(odd){background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feature+.feature{border-top:1px solid var(--line2)}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,244,220,.06),0 10px 30px rgba(0,0,0,.25);transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(226,187,104,.38);transform:translateY(-2px)}
+.faq details{border-bottom-color:var(--line2)}.faq details:first-of-type{border-top-color:var(--line2)}
+.faq summary::after{border-color:rgba(226,187,104,.45)}
+.footer{background:#0b0a09;border-top:1px solid var(--line2)}
+.footer .base,.poweredby{border-top-color:var(--line2)}
+.pill{background:rgba(255,255,255,.05);border-color:var(--line2)}
+.btn-ghost{border-color:var(--line2)}
+.dd .panel{border-color:var(--line2)}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+#safety,#faq,main>.section:last-of-type{padding-top:var(--s10)}#faq{padding-bottom:var(--s10)}
