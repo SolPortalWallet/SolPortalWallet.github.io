@@ -362,3 +362,9 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){.hero-art img,.ha-swirl,.ha-dust{animation:none!important}}
 
 .poweredby img.pb-wl{height:40px}
+
+/* Announcement pill floating on the hero banner (homepage) */
+.promo.promo-hero{position:absolute;z-index:3;top:16px;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),620px);height:38px;border:1px solid rgba(226,187,104,.28);border-radius:999px;background:rgba(14,12,9,.62);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.promo.promo-hero .pflyer{top:10px}
+@media(max-width:900px){.promo.promo-hero{top:12px}}
+@media(max-width:640px){.promo.promo-hero{height:36px;width:calc(100% - 28px)}}
