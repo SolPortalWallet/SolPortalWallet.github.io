@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261203j">
+<link rel="stylesheet" href="/assets/site.css?v=20261203k">
 <meta name="theme-color" content="#070708">
 <title>SolPortal · Free Non-Custodial Solana Wallet &amp; Swap</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -51,7 +51,7 @@
  </div>
  <div class="stage"><div class="halo"></div>
   <div class="device back"><img src="/assets/screen-xray.webp" alt="Wallet X-ray report card" width="786" height="1704" decoding="async" loading="lazy"></div>
-  <div class="device main"><img src="/assets/screen-home.webp" alt="SolPortal home screen with wallet balance, quick actions and assets" width="786" height="1704" decoding="async" fetchpriority="high"></div>
+  <div class="device main"><video class="dvid" data-src="/assets/vid-home.mp4" poster="/assets/screen-home.webp" muted loop playsinline preload="none" width="786" height="1704" aria-label="SolPortal home screen with wallet balance, quick actions and assets"></video></div>
  </div>
 </div></section>
 
@@ -66,11 +66,11 @@
  <div class="section-head center"><span class="eyebrow">Features</span><h2 class="h2" id="feat-h">Everything in <span class="gold">one tap.</span></h2><p class="lede">New to crypto or trading daily, it all lives in one clean app.</p></div>
  <article class="feature" id="swap">
  <div class="text"><span class="eyebrow">Swap</span><h3 class="h2">Best route,<br>live quote.</h3><p>Swaps are routed through Jupiter across Solana's exchanges. You see the live rate, the route, the price impact and the minimum you'll receive before you confirm.</p><ul class="checks"><li>Live Jupiter quotes, refreshed as you type</li><li>Slippage you control, 0.5% by default</li><li>Up to 0.5 SOL per swap during the mainnet beta</li></ul><a class="textlink" href="https://app.solportalwallet.com">Open Swap <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
- <div class="visual"><div class="device"><img src="/assets/screen-swap.webp" alt="SolPortal Swap screen with a live Jupiter quote from SOL to USDC" width="786" height="1704" decoding="async" loading="lazy"></div></div>
+ <div class="visual"><div class="device"><video class="dvid" data-src="/assets/vid-swap.mp4" poster="/assets/screen-swap.webp" muted loop playsinline preload="none" width="786" height="1704" aria-label="SolPortal Swap screen with a live Jupiter quote from SOL to USDC"></video></div></div>
 </article>
 <article class="feature flip" id="xray">
  <div class="text"><span class="eyebrow">Wallet X-ray</span><h3 class="h2">Know what's in<br>any wallet.</h3><p>Paste any public Solana address and get a safety report card in seconds. It's read-only: nothing to connect and nothing to sign.</p><ul class="checks"><li>A 0–100 score and a letter grade</li><li>Flags risky token delegates and likely spam</li><li>Finds empty accounts holding rent you can reclaim</li></ul><a class="textlink" href="https://app.solportalwallet.com/xray">Run a free X-ray <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
- <div class="visual"><div class="device"><img src="/assets/screen-xray.webp" alt="Wallet X-ray safety report card showing a score of 70 out of 100" width="786" height="1704" decoding="async" loading="lazy"></div></div>
+ <div class="visual"><div class="device"><video class="dvid" data-src="/assets/vid-xray.mp4" poster="/assets/screen-xray.webp" muted loop playsinline preload="none" width="786" height="1704" aria-label="Wallet X-ray safety report card showing a score of 70 out of 100"></video></div></div>
 </article>
 <article class="feature" id="burn">
  <div class="text"><span class="eyebrow">Incinerator</span><h3 class="h2">Junk in,<br>SOL out.</h3><p>Every empty token account holds about 0.002 SOL of rent. X-ray shows how much is sitting in yours, and the Incinerator burns dead coins and closes empty accounts so that SOL comes back to you.</p><ul class="checks"><li>Classic SPL Token and Token-2022 supported</li><li>NFTs are never preselected</li><li>Review exactly what will be closed before you confirm</li></ul><a class="textlink" href="/reclaim-sol-rent/">How reclaiming rent works <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -78,11 +78,11 @@
 </article>
 <article class="feature flip" id="market">
  <div class="text"><span class="eyebrow">Market</span><h3 class="h2">Know what's<br>moving.</h3><p>Live prices and 24-hour charts for established Solana assets, Solana news, and new pools with mint and freeze checks.</p><ul class="checks"><li>Search any token or paste a mint address</li><li>Tap a coin to buy it with Swap</li><li>Solana news in one place</li></ul><a class="textlink" href="https://app.solportalwallet.com">Open Market <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
- <div class="visual"><div class="device"><img src="/assets/screen-market.webp" alt="SolPortal Market screen with live prices for SOL, BTC, ETH, JUP and RAY" width="786" height="1704" decoding="async" loading="lazy"></div></div>
+ <div class="visual"><div class="device"><video class="dvid" data-src="/assets/vid-market.mp4" poster="/assets/screen-market.webp" muted loop playsinline preload="none" width="786" height="1704" aria-label="SolPortal Market screen with live prices for SOL, BTC, ETH, JUP and RAY"></video></div></div>
 </article>
 <article class="feature" id="explore">
  <div class="text"><span class="eyebrow">Explore</span><h3 class="h2">Apps without<br>the fear.</h3><p>Open Solana apps like Jupiter, Kamino, Drift, Jito and Magic Eden from inside the wallet, and see what leaves your wallet before you sign.</p><ul class="checks"><li>Built-in browser for Solana apps</li><li>Transactions are simulated before you sign</li><li>Curated Discover list by category</li></ul><a class="textlink" href="https://app.solportalwallet.com">Open Explore <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
- <div class="visual"><div class="device"><img src="/assets/screen-explore.webp" alt="SolPortal Explore screen listing Solana apps such as Jupiter, Kamino, Drift and Jito" width="786" height="1704" decoding="async" loading="lazy"></div></div>
+ <div class="visual"><div class="device"><video class="dvid" data-src="/assets/vid-explore.mp4" poster="/assets/screen-explore.webp" muted loop playsinline preload="none" width="786" height="1704" aria-label="SolPortal Explore screen listing Solana apps such as Jupiter, Kamino, Drift and Jito"></video></div></div>
 </article>
 </div></section>
 
@@ -151,6 +151,7 @@
  </div>
  <div class="base"><span>&copy; 2026 SolPortal &middot; @solportalwallet</span><span>Not financial advice. Crypto is risky; only use what you can afford to lose.</span></div>
 </div></footer>
-<script src="/assets/site.js?v=20261203j" defer></script>
+<script src="/assets/site.js?v=20261203k" defer></script>
 <script>window.addEventListener("load",function(){setTimeout(function(){var Tawk_API=window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();var s1=document.createElement("script");s1.async=true;s1.src="https://embed.tawk.to/6b11c1443b933a3cb97f55d5/1k8ullsr4";s1.charset="UTF-8";s1.setAttribute("crossorigin","*");document.body.appendChild(s1)},2500)});</script>
+<script>(function(){var v=[].slice.call(document.querySelectorAll("video.dvid"));if(!v.length)return;var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;var go=function(x){if(!x.src){x.src=x.dataset.src}var p=x.play();if(p&&p.catch)p.catch(function(){})};if(!("IntersectionObserver" in window)){v.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:"200px 0px"});v.forEach(function(x){io.observe(x)})})();</script>
 </body></html>
