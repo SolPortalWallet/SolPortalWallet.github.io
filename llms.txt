@@ -44,6 +44,9 @@ SolPortal is live on Solana mainnet in beta. During the beta, each send or swap 
 - [How to Check a Solana Token for Scams](https://solportalwallet.com/solana-scam-token-check/)
 - [What Is Solana Rent?](https://solportalwallet.com/what-is-solana-rent/)
 - [SolPortal vs Phantom: An Honest Comparison](https://solportalwallet.com/solportal-vs-phantom/)
+- [Best Solana Wallet for Removing Spam and Dead Tokens](https://solportalwallet.com/best-solana-wallet-for-spam-tokens/)
+- [Is My Solana Wallet Safe? Free Safety Check](https://solportalwallet.com/is-my-solana-wallet-safe/)
+- [How to Check a Solana Token Before You Buy](https://solportalwallet.com/check-solana-token-before-buying/)
 
 ## Optional
 
