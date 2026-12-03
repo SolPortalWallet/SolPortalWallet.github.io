@@ -456,3 +456,8 @@ main>.section:nth-of-type(odd){background:var(--bg2);border-top:1px solid var(--
 @media(max-width:900px){.hero .hb{padding:0}.hb-frame{border-radius:0}.hero .promo.promo-hero{width:100%;margin:0 0 12px}.hero .grid{margin-top:var(--s2)}}
 .hero .promo.promo-hero{margin-bottom:calc(10px - var(--s3));width:min(100%,600px);border-color:var(--line2);background:rgba(255,255,255,.05)}
 @media(max-width:900px){.hero .promo.promo-hero{width:100%}}
+/* Even hero chips: X-ray announcement and Non-custodial pill share size and style */
+.hero .copy>.pill,.hero .promo.promo-hero{box-sizing:border-box;align-self:flex-start;width:min(100%,560px);height:38px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.05);font-size:14px;font-weight:500}
+.hero .copy>.pill{padding:0 16px;gap:10px;color:var(--txt2)}
+.hero .promo.promo-hero .pslide{padding:0 16px;gap:10px}
+@media(max-width:900px){.hero .copy>.pill,.hero .promo.promo-hero{width:100%;font-size:13px}}
