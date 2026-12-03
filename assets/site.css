@@ -462,3 +462,4 @@ main>.section:nth-of-type(odd){background:var(--bg2);border-top:1px solid var(--
 .hero .promo.promo-hero .pslide{padding:0 16px;gap:10px}
 @media(max-width:900px){.hero .copy>.pill,.hero .promo.promo-hero{width:100%;font-size:13px}}
 .device video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:42px;background:#050506}
+.guides i.gi{width:52px;height:52px;border-radius:14px;background:none;overflow:hidden;box-shadow:0 0 0 1px rgba(226,187,104,.25),0 4px 14px rgba(0,0,0,.4)}.guides i.gi img{width:100%;height:100%;object-fit:cover;display:block}
