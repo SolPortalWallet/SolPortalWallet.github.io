@@ -222,6 +222,11 @@ button{font:inherit}
 .social a{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line2);color:var(--txt2);transition:.2s}
 .social a:hover{border-color:var(--gold);color:var(--gold)}
 .footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s8);padding-top:var(--s3);border-top:1px solid var(--line);font-size:13px}
+.poweredby{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s8);padding-top:var(--s3);border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.poweredby .pb-item{display:inline-flex;align-items:center;gap:8px;opacity:.85;transition:opacity .2s}
+.poweredby a.pb-item:hover{opacity:1}
+.poweredby img{height:22px;width:auto;display:block}
+.poweredby+.base{margin-top:var(--s3)}
 
 /* Article (guide pages) */
 .article-hero{position:relative;padding:var(--s10) 0 var(--s6);border-bottom:1px solid var(--line);overflow:hidden}
