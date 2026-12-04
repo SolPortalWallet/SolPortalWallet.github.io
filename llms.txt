@@ -2,7 +2,7 @@
 
 > SolPortal is a free, non-custodial Solana wallet that runs in the browser and installs to the home screen like an app. It has built-in liquid staking, Jupiter-powered swaps, a one-tap Incinerator that burns spam tokens and reclaims rent SOL, and Wallet X-ray, a free read-only wallet health check.
 
-SolPortal is live on Solana mainnet in beta. During the beta, each send or swap is capped at 0.5 SOL. SolPortal charges a 0.85% fee on swaps that involve SOL, USDC or USDT and keeps 5% of the SOL reclaimed with the Incinerator; network fees are separate. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had an internal security pass, and an independent security review is still pending.
+SolPortal is live on Solana mainnet in beta. During the beta, each send or swap is capped at 0.5 SOL. SolPortal charges a 0.85% fee on swaps that involve SOL, USDC or USDT and keeps 2% of the SOL reclaimed with the Incinerator; network fees are separate. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had an internal security pass, and an independent security review is still pending.
 
 ## What SolPortal does
 
