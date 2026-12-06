@@ -611,3 +611,20 @@ html,body{background:var(--bg)}
 .app-badge{background:var(--card);border:1px solid rgba(226,187,104,.42);box-shadow:none}
 .app-badge:hover{box-shadow:none;border-color:var(--gold)}
 .panel,.qs-pop{box-shadow:0 12px 32px rgba(0,0,0,.45)}
+
+/* Staking banner + banner shape fix (Dec 5 2026) */
+.spb.art-stake .spb-art{background-image:url(/assets/art-stake-800.webp);opacity:.9;animation:none}
+@media(min-width:901px){.spb.art-stake .spb-art{background-image:url(/assets/art-stake.webp)}}
+.spb-link{align-self:center;color:var(--gold);font-weight:600;font-size:15px;text-decoration:none;padding:8px 4px}
+.spb-link:hover{text-decoration:underline}
+.spb .cta-row{align-items:center}
+@media(max-width:900px){
+ .spb{display:flex;flex-direction:column;border-radius:20px}
+ .spb-art,.spb.flip .spb-art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/10;transform:none !important;opacity:1 !important;background-size:cover;background-position:center !important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+ .spb-in,.spb.flip .spb-in{padding:4px 22px 26px;margin:-28px 0 0;max-width:none}
+ .spb .h2{font-size:clamp(30px,8.4vw,40px)}
+ .spb .cta-row{flex-direction:column;align-items:stretch}
+ .spb-link{text-align:center}
+ .spb-sec{padding:var(--s4) 0 !important}
+}
