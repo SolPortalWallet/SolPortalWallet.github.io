@@ -508,13 +508,11 @@ a.tk-item:hover{color:#fff}
 .pgh,.mgh{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:10px 12px 4px}
 .mgh{padding:14px 0 4px}
 
-/* Hero download first (Dec 5 2026) */
-.get-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:var(--s2)}
-.get-btn{height:60px;padding:0 30px;font-size:18px;font-weight:700}
-.get-plat{font-size:14px;color:var(--txt2);font-weight:600;letter-spacing:.02em}
-.xr-or{margin:22px 0 0 4px;font-size:15px;font-weight:600;color:var(--txt2)}
-.xr-or+.xr-form{margin-top:10px}
-@media(max-width:640px){.get-btn{width:100%}.get-plat{width:100%;text-align:center}}
+/* Hero: X-ray first, compact download below (Dec 5 2026) */
+.get-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0 4px}
+.get-or{font-size:15px;font-weight:600;color:var(--txt2)}
+.get-btn{height:44px;padding:0 20px;font-size:15px;font-weight:700}
+@media(max-width:640px){.get-row{flex-direction:column;align-items:stretch;margin-left:0;text-align:center;gap:10px}.get-btn{width:100%}}
 .get-sheet{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .get-sheet[hidden]{display:none}
 .gs-card{position:relative;width:100%;max-width:440px;background:#15130f;border:1px solid rgba(226,187,104,.4);border-radius:24px;padding:28px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:gsUp .22s ease-out}
