@@ -527,3 +527,13 @@ a.tk-item:hover{color:#fff}
 .gs-go{width:100%}
 .gs-note{margin:12px 0 0;font-size:13px;color:var(--mut)}
 @media(min-width:641px){.get-sheet{align-items:center}}
+
+/* Hero centered (Dec 5 2026) */
+.hero .copy.hero-center{align-items:center;text-align:center}
+.hero-center .lede{margin-left:auto;margin-right:auto}
+.hero-center .xr-hint{margin:0 auto -6px;text-align:center}
+.hero-center .xr-form{width:100%;margin-left:auto;margin-right:auto}
+.hero-center .get-row{justify-content:center;margin:6px auto 0}
+.hero-center .facts{justify-content:center}
+.hero-center .ext-note{justify-content:center}
+.hero .copy.hero-center>.pill,.hero-center .promo.promo-hero{align-self:center}
