@@ -481,3 +481,9 @@ a.tk-item:hover{color:#fff}
 
 /* Ticker sits above the banner, not over it (Dec 5 2026) */
 .hero .hb .ticker{position:relative;top:auto;left:auto;right:auto}
+
+/* Gold emblems in trust strip + safety cards (Dec 5 2026) */
+.trust i.em,.card i.em{background:none;border:0;padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 14px rgba(226,187,104,.18)}
+.trust i.em{width:48px;height:48px;border-radius:12px}
+.card i.em{width:56px;height:56px;border-radius:14px}
+.trust i.em img,.card i.em img{width:100%;height:100%;display:block;object-fit:cover}
