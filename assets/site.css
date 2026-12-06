@@ -574,3 +574,40 @@ a.tk-item:hover{color:#fff}
 .fin-alt{color:var(--gold);font-weight:600;font-size:15px;text-decoration:none;padding:6px}
 .fin-alt:hover{text-decoration:underline}
 @media(max-width:640px){.final-v2 .app-badge{width:100%}}
+
+/* ===== Calm surfaces pass (Dec 5 2026) =====
+   Tier 0 base #0a0908 · Tier 1 band #100e0c · Tier 2 card #151310 · 1px borders, no heavy drops */
+:root{--bg:#0a0908;--band:#100e0c;--card:#151310;--card-hi:#1a1714;--edge:rgba(255,244,220,.10);--edge-hi:rgba(255,244,220,.18)}
+html,body{background:var(--bg)}
+.band{background:var(--band);border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.trust.band{padding-top:var(--s6);padding-bottom:var(--s6)}
+/* cards: flat tier 2 */
+.card{background:var(--card);border:1px solid var(--edge);box-shadow:none}
+.card:hover{border-color:rgba(226,187,104,.35);transform:none}
+.band .card{background:var(--card-hi)}
+.trust i.em,.card i.em{box-shadow:none}
+.guides i.gi{box-shadow:0 0 0 1px var(--edge-hi)}
+.item i.ii{box-shadow:none}
+/* banners: flat surface, art carries the energy */
+.spb{background:var(--card);border:1px solid var(--edge-hi);box-shadow:none}
+/* final: flat, one faint top light */
+.final{background:radial-gradient(520px 220px at 50% 0%,rgba(226,187,104,.08),transparent 70%),var(--card);border:1px solid var(--edge-hi);box-shadow:none}
+.fin-logo{box-shadow:0 0 0 1px rgba(226,187,104,.4)}
+/* ambient depth only where it matters */
+.hero::before{inset:auto;left:50%;top:38%;width:760px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(214,162,74,.09),transparent 72%)}
+.feature .visual::before{opacity:.55}
+.stage .halo{opacity:.6}
+.article-hero::before{opacity:.6}
+/* faint grid behind the X-ray box only */
+.hero .copy.hero-center{position:relative;isolation:isolate}
+.hero .copy.hero-center::before{content:"";position:absolute;z-index:-1;left:50%;top:58%;width:min(760px,100%);height:260px;transform:translate(-50%,-50%);pointer-events:none;
+ background-image:linear-gradient(rgba(226,187,104,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(226,187,104,.07) 1px,transparent 1px);background-size:28px 28px;
+ -webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+/* controls: crisp edges, no blooms */
+.xr-form{background:var(--card);border:1px solid rgba(226,187,104,.42);box-shadow:none}
+.xr-form:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,187,104,.16)}
+.btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.app-badge{background:var(--card);border:1px solid rgba(226,187,104,.42);box-shadow:none}
+.app-badge:hover{box-shadow:none;border-color:var(--gold)}
+.panel,.qs-pop{box-shadow:0 12px 32px rgba(0,0,0,.45)}
