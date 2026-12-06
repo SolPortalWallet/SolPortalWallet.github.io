@@ -463,3 +463,18 @@ main>.section:nth-of-type(odd){background:var(--bg2);border-top:1px solid var(--
 @media(max-width:900px){.hero .copy>.pill,.hero .promo.promo-hero{width:100%;font-size:13px}}
 .device video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:42px;background:#050506}
 .guides i.gi{width:52px;height:52px;border-radius:14px;background:none;overflow:hidden;box-shadow:0 0 0 1px rgba(226,187,104,.25),0 4px 14px rgba(0,0,0,.4)}.guides i.gi img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Hero ticker: X-ray + Non-custodial scrolling across the top of the banner (Dec 2026) */
+.ticker{position:absolute;z-index:4;top:0;left:0;right:0;height:40px;overflow:hidden;display:flex;align-items:center;background:rgba(10,9,7,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(226,187,104,.28);font-size:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tkScroll 28s linear infinite}
+.ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+.tk-group{display:flex;align-items:center;flex-shrink:0}
+.tk-item{display:inline-flex;align-items:center;gap:8px;padding:0 36px;white-space:nowrap;color:#f2ead8;font-weight:500;text-decoration:none}
+.tk-item b{color:var(--gold,#e2bb68);font-weight:700}
+.tk-item svg{color:var(--gold,#e2bb68)}
+a.tk-item:hover{color:#fff}
+.tk-new{background:#2fbf7a;color:#06140c;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.tk-dot{width:8px;height:8px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 3px rgba(95,211,141,.2)}
+@keyframes tkScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.ticker{height:36px;font-size:13px}.tk-item{padding:0 24px}.tk-track{animation-duration:22s}}
+@media(prefers-reduced-motion:reduce){.tk-track{animation:none}.ticker{overflow-x:auto}}
