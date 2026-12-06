@@ -478,3 +478,6 @@ a.tk-item:hover{color:#fff}
 @keyframes tkScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:640px){.ticker{height:36px;font-size:13px}.tk-item{padding:0 24px}.tk-track{animation-duration:22s}}
 @media(prefers-reduced-motion:reduce){.tk-track{animation:none}.ticker{overflow-x:auto}}
+
+/* Ticker sits above the banner, not over it (Dec 5 2026) */
+.hero .hb .ticker{position:relative;top:auto;left:auto;right:auto}
