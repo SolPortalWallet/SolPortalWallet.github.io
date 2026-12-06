@@ -27,8 +27,9 @@
   var f=document.querySelector('.qs');if(!f)return;
   var inp=f.querySelector('input'),pop=f.querySelector('.qs-pop'),APP='https://app.solportalwallet.com';
   var items=[];document.querySelectorAll('.panel .item').forEach(function(a){var b=a.querySelector('b'),s=a.querySelector('span');if(b)items.push({h:a.getAttribute('href'),t:b.textContent,d:s?s.textContent:''})});
-  var extra=[['Wallet X-ray','Free wallet safety scan',APP+'/xray'],['Token Check','Check a token before you swap',APP+'/token-check'],['Open SolPortal','Launch the wallet',APP]];
+  var extra=[['Wallet X-ray','Free wallet safety scan',APP+'/xray'],['Token Check','Check a token before you swap',APP+'/token-check'],['Liquid staking','Stake SOL into JitoSOL or mSOL','/solana-liquid-staking/'],['Open SolPortal','Launch the wallet',APP]];
   extra.forEach(function(e){if(!items.some(function(i){return i.t===e[0]}))items.push({h:e[2],t:e[0],d:e[1]})});
+  var KW={'Swap':'trade convert usdc usdt jupiter buy sell','Incinerator':'burn rent reclaim close empty spam dust','Wallet X-ray':'scan check safe safety audit','Token Check':'scam rug token honeypot','Liquid staking':'stake staking jitosol msol yield earn','Market':'price chart news','Explore':'dapps apps browse','Open SolPortal':'app launch wallet login'};
   var seen={};items=items.filter(function(i){var k=i.t;if(seen[k])return false;seen[k]=1;return true});
   var mq=window.matchMedia('(max-width:520px)'),ph=function(){inp.placeholder=mq.matches?'Search or paste':'Search or paste an address'};ph();mq.addEventListener&&mq.addEventListener('change',ph);
   var isAddr=function(v){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)};
@@ -41,9 +42,18 @@
       links=[[APP+'/xray?address='+e,'Scan as a wallet','Scam tokens and reclaimable SOL'],[APP+'/token-check?address='+e,'Check as a token','Liquidity, authorities, holders']];
       html='<div class="qs-h">Solana address</div>';
     }else{
-      var q=v.toLowerCase().split(/\s+/);
-      items.forEach(function(i){var s=(i.t+' '+i.d).toLowerCase();if(q.every(function(w){return s.indexOf(w)>-1}))links.push([i.h,i.t,i.d])});
-      links=links.slice(0,6);
+      if(v.length<2){pop.hidden=true;links=[];return}
+      var q=v.toLowerCase().split(/\s+/).filter(Boolean),ranked=[];
+      items.forEach(function(i){
+        var tw=i.t.toLowerCase().split(/[^a-z0-9]+/),ow=(i.d+' '+(KW[i.t]||'')).toLowerCase().split(/[^a-z0-9]+/),score=0;
+        var ok=q.every(function(w){
+          if(tw.some(function(x){return x.indexOf(w)===0})){score+=10;return true}
+          if(ow.some(function(x){return x.indexOf(w)===0})){score+=3;return true}
+          return false});
+        if(ok){if(i.t.toLowerCase().indexOf(q.join(' '))===0)score+=20;ranked.push([score,i])}
+      });
+      ranked.sort(function(a,b){return b[0]-a[0]});
+      links=ranked.slice(0,4).map(function(r){return [r[1].h,r[1].t,r[1].d]});
       html=links.length?'':'<div class="qs-none">No match. Try "rent", "swap" or paste an address.</div>';
     }
     sel=0;
