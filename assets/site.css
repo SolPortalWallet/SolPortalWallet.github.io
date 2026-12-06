@@ -487,3 +487,23 @@ a.tk-item:hover{color:#fff}
 .trust i.em{width:48px;height:48px;border-radius:12px}
 .card i.em{width:56px;height:56px;border-radius:14px}
 .trust i.em img,.card i.em img{width:100%;height:100%;display:block;object-fit:cover}
+
+/* Hero inline X-ray form (Dec 5 2026) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.xr-form{display:flex;gap:10px;align-items:stretch;margin-top:var(--s1);padding:8px;border-radius:999px;background:rgba(10,9,7,.7);border:1px solid rgba(226,187,104,.38);box-shadow:0 0 0 4px rgba(226,187,104,.06),0 18px 50px -18px rgba(226,187,104,.35);max-width:620px;transition:border-color .2s,box-shadow .2s}
+.xr-form:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(226,187,104,.18),0 18px 50px -18px rgba(226,187,104,.5)}
+.xr-field{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 6px 0 16px;color:var(--gold)}
+.xr-field svg{flex:none}
+.xr-field input{flex:1;min-width:0;height:48px;background:transparent;border:0;outline:0;color:#fff;font:500 17px/1.2 var(--sans);letter-spacing:.01em}
+.xr-field input::placeholder{color:#cfc7b6;opacity:1}
+.xr-form .btn{height:52px;flex:none}
+.xr-hint{margin:6px 0 0 18px;font-size:14px;color:var(--mut)}
+.xr-hint a{color:var(--gold);text-decoration:none;font-weight:600}
+.xr-hint a:hover{text-decoration:underline}
+@media(max-width:640px){.xr-form{flex-direction:column;border-radius:22px;padding:10px}.xr-field{padding:0 8px;border-bottom:1px solid var(--line2)}.xr-field input{height:52px;font-size:17px}.xr-form .btn{width:100%}.xr-hint{margin-left:4px}}
+
+/* Grouped guides menu */
+.panel.wide.grouped{grid-template-columns:1fr 1fr;gap:6px 8px;padding:12px}
+.pgrp{display:flex;flex-direction:column}
+.pgh,.mgh{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:10px 12px 4px}
+.mgh{padding:14px 0 4px}
