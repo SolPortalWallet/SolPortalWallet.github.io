@@ -507,3 +507,25 @@ a.tk-item:hover{color:#fff}
 .pgrp{display:flex;flex-direction:column}
 .pgh,.mgh{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:10px 12px 4px}
 .mgh{padding:14px 0 4px}
+
+/* Hero download first (Dec 5 2026) */
+.get-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:var(--s2)}
+.get-btn{height:60px;padding:0 30px;font-size:18px;font-weight:700}
+.get-plat{font-size:14px;color:var(--txt2);font-weight:600;letter-spacing:.02em}
+.xr-or{margin:22px 0 0 4px;font-size:15px;font-weight:600;color:var(--txt2)}
+.xr-or+.xr-form{margin-top:10px}
+@media(max-width:640px){.get-btn{width:100%}.get-plat{width:100%;text-align:center}}
+.get-sheet{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.get-sheet[hidden]{display:none}
+.gs-card{position:relative;width:100%;max-width:440px;background:#15130f;border:1px solid rgba(226,187,104,.4);border-radius:24px;padding:28px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:gsUp .22s ease-out}
+@keyframes gsUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.gs-card img{border-radius:14px}
+.gs-card h3{margin:12px 0 14px;font-size:21px;color:#fff}
+.gs-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
+.gs-steps{list-style:none;counter-reset:g;margin:0 0 18px;padding:0;text-align:left}
+.gs-steps li{counter-increment:g;display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line2);font-size:16px;color:#f1ece2}
+.gs-steps li::before{content:counter(g);flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#160f04;font-weight:800;display:grid;place-items:center;font-size:14px}
+.gs-steps b{color:#fff}
+.gs-go{width:100%}
+.gs-note{margin:12px 0 0;font-size:13px;color:var(--mut)}
+@media(min-width:641px){.get-sheet{align-items:center}}
