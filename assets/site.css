@@ -553,3 +553,24 @@ a.tk-item:hover{color:#fff}
 .ab-txt b{font-size:19px;font-weight:800;letter-spacing:-.01em}
 .ab-arr{color:var(--gold);margin-left:6px}
 @media(max-width:640px){.xr-go{width:100%;justify-content:center;height:52px}.app-badge{width:100%;justify-content:flex-start}.ab-arr{margin-left:auto}}
+
+/* Banner art v2: one picture per banner (Dec 5 2026) */
+.spb.art-safety .spb-art{background-image:url(/assets/art-safety-800.webp);opacity:.9}
+.spb.art-reclaim .spb-art{background-image:url(/assets/art-reclaim-800.webp);opacity:.9}
+.spb.art-token .spb-art{background-image:url(/assets/art-tokencheck-800.webp);opacity:.9}
+@media(min-width:901px){
+ .spb.art-safety .spb-art{background-image:url(/assets/art-safety.webp)}
+ .spb.art-reclaim .spb-art{background-image:url(/assets/art-reclaim.webp)}
+ .spb.art-token .spb-art{background-image:url(/assets/art-tokencheck.webp)}
+}
+.spb.art-safety .spb-art,.spb.art-reclaim .spb-art,.spb.art-token .spb-art{animation:none}
+@media(max-width:900px){
+ .spb.art-safety .spb-art,.spb.art-reclaim .spb-art,.spb.art-token .spb-art{background-position:72% center;opacity:.8}
+}
+/* Final CTA v2 */
+.final-v2{display:flex;flex-direction:column;align-items:center;gap:14px}
+.final-v2 .lede{margin:0 auto 6px}
+.fin-logo{border-radius:20px;box-shadow:0 0 0 1px rgba(226,187,104,.45),0 0 60px rgba(226,187,104,.35)}
+.fin-alt{color:var(--gold);font-weight:600;font-size:15px;text-decoration:none;padding:6px}
+.fin-alt:hover{text-decoration:underline}
+@media(max-width:640px){.final-v2 .app-badge{width:100%}}
