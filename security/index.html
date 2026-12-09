@@ -67,7 +67,7 @@
 <li><b>Crash reports</b> (error message and page path) in our server logs.</li>
 <li><b>Support:</b> if you escalate a chat, your question, the contact you give and your public address are emailed to our inbox.</li>
 </ul>
-<p>We found no analytics or ad-tracking SDK in the wallet app's code.</p>
+<p>The wallet web app uses Vercel Web Analytics for cookieless page-view stats. It has no ad trackers, and your keys and recovery phrase are never sent to any server. The browser extension has no analytics.</p>
 
 <h2>Third parties</h2>
 <table><thead><tr><th>Service</th><th>What it receives</th></tr></thead><tbody>
@@ -76,7 +76,7 @@
 <tr><td>Instaswap (cross-chain, being added)</td><td>Amount, the destination address you enter, your Solana address for refunds, and your IP address</td></tr>
 <tr><td>Price and market data (CoinGecko, DexScreener and similar)</td><td>Token addresses, from our server</td></tr>
 <tr><td>Telegram</td><td>Its own signed launch data, checked by our server</td></tr>
-<tr><td>Vercel (hosting)</td><td>Standard request data</td></tr>
+<tr><td>Vercel (hosting and Web Analytics)</td><td>Standard request data, and cookieless page-view stats from the web app</td></tr>
 <tr><td>Tawk.to (chat widget on this info site)</td><td>Standard chat widget data when the widget loads</td></tr>
 <tr><td>dApps you connect to</td><td>Your public address, and anything you choose to sign</td></tr>
 </tbody></table>
