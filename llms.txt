@@ -2,7 +2,7 @@
 
 > SolPortal is a free, non-custodial Solana wallet that runs in the browser and installs to the home screen like an app. It has built-in liquid staking, Jupiter-powered swaps, a one-tap Incinerator that burns spam tokens and reclaims rent SOL, and Wallet X-ray, a free read-only wallet health check.
 
-SolPortal is live on Solana mainnet in beta. During the beta, sends are capped at 1 SOL and swaps at 2 SOL. SolPortal charges a 0.85% fee on swaps that involve SOL, USDC or USDT and keeps 2% of the SOL reclaimed with the Incinerator; network fees are separate. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had an internal security pass, and an independent security review is still pending.
+SolPortal is live on Solana mainnet in beta. During the beta, sends are capped at 1 SOL and swaps at 2 SOL. SolPortal charges a 0.85% fee on swaps that involve SOL, USDC or USDT and keeps 2% of the SOL reclaimed with the Incinerator; network fees are separate. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
 
 ## What SolPortal does
 
@@ -10,7 +10,10 @@ SolPortal is live on Solana mainnet in beta. During the beta, sends are capped a
 - Liquid staking: stake SOL into JitoSOL or mSOL from inside the wallet. no SolPortal fee on staking (0.5 SOL per stake in the beta), and the staked SOL stays liquid.
 - Swaps: best-route token swaps powered by Jupiter.
 - Incinerator: burns spam and dead tokens and closes empty token accounts, returning the rent (about 0.002 SOL per account) to the user. It supports SPL Token and Token-2022.
-- Wallet X-ray: paste any Solana address for a read-only scan of spam tokens, empty accounts, reclaimable SOL, and a wallet health score. No wallet connection or signing is needed.
+- Wallet X-ray: paste any Solana address for a read-only scan of spam tokens, empty accounts, reclaimable SOL, and a wallet health score. No wallet connection or signing is needed. The grade can be shared as a medal card, and the opt-in Weekly Checkup sends it weekly in Telegram.
+- Token Check: paste a Solana token to see liquidity, mint and freeze authority, top holders and pool age in plain English. No wallet needed. Market data by CoinGecko.
+- Chrome extension: the SolPortal wallet as a browser extension on the Chrome Web Store.
+- Telegram Mini App and bot: open SolPortal inside Telegram at @SolPortalWalletbot.
 - dApp browser: in-app browser that simulates transactions before you sign, so you can see what you're approving.
 - Practice mode: try every feature with test SOL before using real funds.
 
@@ -27,6 +30,9 @@ SolPortal is live on Solana mainnet in beta. During the beta, sends are capped a
 
 - [Open the wallet](https://app.solportalwallet.com/): web app; add it to your home screen from Safari's Share menu (iPhone) or Chrome's menu (Android)
 - [Wallet X-ray](https://app.solportalwallet.com/xray): free read-only wallet scan
+- [Token Check](https://app.solportalwallet.com/token-check): check a Solana token before you swap
+- [Chrome extension](https://chromewebstore.google.com/detail/solportal/ecolbgkaipjfnpoecelagapcodnmkcmi): SolPortal on the Chrome Web Store
+- [Telegram Mini App and bot](https://t.me/SolPortalWalletbot): SolPortal inside Telegram
 - [Card design contest](https://solportalwallet.com/contest/): community art contest for official card skins
 - [Source code](https://github.com/SolPortalWallet/solportal-wallet): source visible for transparency and review
 - [Terms of Service](https://app.solportalwallet.com/terms.html)
@@ -51,6 +57,6 @@ SolPortal is live on Solana mainnet in beta. During the beta, sends are capped a
 ## Optional
 
 - X: https://x.com/SolPortalWallet
-- Telegram: https://t.me/solportalwallet
+- Telegram: https://t.me/SolPortalChannel
 - TikTok: https://www.tiktok.com/@solportalwallet
 - Instagram: https://www.instagram.com/solportalwallet
