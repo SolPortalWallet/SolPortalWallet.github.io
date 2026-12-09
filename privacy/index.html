@@ -33,7 +33,7 @@
 <div class="crumbs"><a href="/">Home</a><span>/</span>Privacy</div>
 <div class="kicker">Privacy</div><h1>Privacy, <em>in plain English</em></h1>
 <p class="lead">What SolPortal keeps on your device, what leaves it, and who else is involved.</p>
-<div class="meta">Last updated: December 7, 2026</div>
+<div class="meta">Last updated: December 8, 2026</div>
 </div></div>
 <div class="article article-body">
 <div class="box article-cta"><b>Summary.</b> Your recovery phrase and private keys are created on your device, encrypted with your password, and stored only there. SolPortal never sees them. There are no accounts and no ads, and we don't sell data. This page is a plain-English summary of our <a href="https://app.solportalwallet.com/privacy.html">full Privacy Policy</a>.</div>
@@ -71,13 +71,17 @@
 <tr><td>Jupiter</td><td data-label="What it's for">Swap quotes and prices</td><td data-label="What it receives">Token pair, amount and your public address, through our server</td></tr>
 <tr><td>CoinGecko, Coinbase and similar data services</td><td data-label="What it's for">Prices, charts and market data</td><td data-label="What it receives">Token IDs or ticker symbols, from our server</td></tr>
 <tr><td>Instaswap</td><td data-label="What it's for">Cross-chain swaps (being added, Powered by Instaswap)</td><td data-label="What it receives">The amount, the destination address you enter, your Solana address for refunds, and <b>your IP address</b>, when you use a cross-chain swap</td></tr>
+<tr><td>Telegram</td><td data-label="What it's for">Mini App launch and Weekly Checkup messages</td><td data-label="What it receives">Its own signed launch data, and the Weekly Checkup messages we send to your chat if you opt in</td></tr>
 <tr><td>Vercel</td><td data-label="What it's for">Hosting the web app and its page-view analytics</td><td data-label="What it receives">Standard request data</td></tr>
 <tr><td>Sites you connect to</td><td data-label="What it's for">Using Solana apps</td><td data-label="What it receives">Your public address, and only the signatures you approve</td></tr>
 </tbody></table>
 <p>These services may keep their own logs, including IP addresses, under their own privacy policies.</p>
 
 <h2>Telegram</h2>
-<p>The SolPortal Telegram Mini App is the same web app opened inside Telegram, and your encrypted wallet is stored on your device the same way. Our server checks Telegram's signed launch data. The Telegram sign-in and bot never touch your wallet keys.</p>
+<p>The SolPortal Telegram Mini App (<a href="https://t.me/SolPortalWalletbot" target="_blank" rel="noopener">@SolPortalWalletbot</a>) is the same web app opened inside Telegram, and your encrypted wallet is stored on your device the same way. Our server checks Telegram's signed launch data. The Telegram sign-in and bot never touch your wallet keys.</p>
+
+<h2>Weekly Checkup (opt-in)</h2>
+<p>Weekly Checkup is off unless you turn it on from a Wallet X-ray result. Once a week, our bot re-runs a read-only X-ray of the public address you chose and sends the grade to your Telegram chat. For each subscription we store your Telegram chat id, the public wallet address (up to 3 per chat), and the last scan's grade, score and check counts, so we can tell you what changed. We don't store keys, names or anything else. Send <code>/stop</code> to the bot to turn it off: your saved wallets and their scan results are deleted. A subscription left untouched for 90 days expires on its own.</p>
 
 <h2>Chrome extension</h2>
 <p>The browser extension keeps your encrypted wallet in the extension's own storage on your device. It asks only for <code>storage</code> and <code>alarms</code> permissions, can only reach our own API and Solana Devnet, and has no analytics.</p>
