@@ -629,3 +629,6 @@ html,body{background:var(--bg)}
  .spb-link{text-align:center}
  .spb-sec{padding:var(--s4) 0 !important}
 }
+
+.spb.art-xchain .spb-art{background-image:url(/assets/art-xchain-800.webp);background-size:auto 100%;background-position:right center;opacity:.95;animation:none}
+.spb.art-telegram .spb-art{background-image:url(/assets/art-telegram-800.webp);background-size:auto 100%;background-position:right center;opacity:.95;animation:none}
