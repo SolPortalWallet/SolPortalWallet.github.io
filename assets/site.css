@@ -640,3 +640,15 @@ html,body{background:var(--bg)}
 .hero-paths a{color:var(--gold,#e0b86a);font-weight:700;text-underline-offset:3px}
 .hero-beta{margin-top:8px;font-size:13px;opacity:.78}
 @media(max-width:640px){.hero .hb-frame{max-height:190px}.hero{padding-top:0}}
+
+/* Clean homepage (Dec 13 2026): one action, more air, engraved gold kept */
+.hero-clean{padding:clamp(72px,10vw,132px) 0 clamp(64px,8vw,104px) !important}
+.hero-clean .grid{margin-top:0 !important;gap:clamp(40px,6vw,88px)}
+.hero-clean .h1{max-width:11ch}
+.hero-clean .lede{max-width:34rem}
+.hero-secondary{margin:18px 0 0;font-size:15px;color:var(--mut)}
+.hero-secondary a{color:#e0b86a;font-weight:700;text-underline-offset:4px}
+.hero-platforms{margin:22px 0 0;font-size:13px;line-height:1.7;letter-spacing:.02em;color:var(--mut)}
+.hero-platforms span{opacity:.75}
+.hero-clean .device{box-shadow:0 0 0 1px rgba(224,184,106,.28),0 34px 90px -34px rgba(0,0,0,.9),0 0 70px -28px rgba(224,184,106,.45)}
+@media(max-width:900px){.hero-clean{padding:56px 0 64px !important}.hero-clean .h1{max-width:none}}
