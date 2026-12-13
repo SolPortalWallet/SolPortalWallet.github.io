@@ -67,7 +67,8 @@
   ['More','Terms','Beta terms and fees','/terms/','terms fees caps legal'],
   ['Platforms','Open the web wallet','Launch SolPortal',APP,'app wallet login web'],
   ['Platforms','Chrome extension','SolPortal in Chrome','https://chromewebstore.google.com/detail/solportal/ecolbgkaipjfnpoecelagapcodnmkcmi','chrome extension browser install'],
-  ['Platforms','Open in Telegram','@SolPortalWalletbot','https://t.me/SolPortalWalletbot','telegram bot gram ton mini app']
+  ['Platforms','Open in Telegram','@SolPortalWalletbot','https://t.me/SolPortalWalletbot','telegram bot gram ton mini app'],
+  ['Wallet','Fees and limits','Fees and beta caps, dated','/fees/','fees caps limits cost price 0.85 incinerator ston dedust beta maximum']
   ];
   var QUICK=[0,1,2,19,17,26,38,39];
   var mq=window.matchMedia('(max-width:520px)'),ph=function(){inp.placeholder=mq.matches?'Search or paste':'Search or paste an address'};ph();mq.addEventListener&&mq.addEventListener('change',ph);
