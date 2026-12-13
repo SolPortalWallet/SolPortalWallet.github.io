@@ -655,8 +655,12 @@ html,body{background:var(--bg)}
 
 /* Homepage batch 2 (Dec 13 2026): bento, collapsed guides, focused hero */
 .hero-platforms{display:flex;flex-wrap:wrap;gap:8px}
-.hero-platforms span{opacity:1;border:1px solid rgba(224,184,106,.32);border-radius:999px;padding:5px 12px;color:#e8dfca;background:rgba(224,184,106,.06)}
-.hero-platforms .pill-muted{opacity:.68}
+.hero-platforms a,.hero-platforms span{opacity:1;display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(224,184,106,.32);border-radius:999px;padding:5px 14px;color:#e8dfca;background:rgba(224,184,106,.06)}
+.hero-platforms a{font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.hero-platforms a:hover{border-color:#e0b86a;background:rgba(224,184,106,.14);color:#fff3d6}
+.hero-platforms a:active{background:rgba(224,184,106,.22)}
+.hero-platforms a:focus-visible{outline:2px solid #e0b86a;outline-offset:3px}
+.hero-platforms .pill-muted{opacity:.68;cursor:default}
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .bento .spb{margin:0;min-height:340px;display:flex}
 .bento .spb-in{padding:36px 34px;max-width:none;margin:0;justify-content:flex-end}
@@ -676,7 +680,7 @@ html,body{background:var(--bg)}
 .hero-clean .xr-form{position:relative;background:#11131A;border:1px solid rgba(255,255,255,.10)}
 .hero-clean .xr-form::before,.hero-clean .xr-form::after{content:"";position:absolute;pointer-events:none}
 .hero-clean .xr-form::before{z-index:-1;inset:-84px -64px;background:radial-gradient(closest-side,rgba(224,184,106,.14),rgba(224,184,106,.05) 55%,transparent 76%)}
-.hero-clean .xr-form::after{z-index:-2;inset:-96px -76px;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent 78%);mask-image:radial-gradient(closest-side,#000,transparent 78%)}
+.hero-clean .xr-form::after{z-index:-2;inset:-96px -76px;background-image:radial-gradient(circle,rgba(224,184,106,.32) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)}
 .hero-clean .xr-form:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,187,104,.16)}
 
 /* Honest homepage batch (Dec 13 2026): examples, key flow, smart CTA, light motion */
@@ -694,6 +698,7 @@ html,body{background:var(--bg)}
 .threat-tabs button[aria-selected="true"]{background:#e0b86a;border-color:#e0b86a;color:#160f04}
 .threat-case{min-height:232px;border:1px solid rgba(255,244,220,.12);border-radius:18px;padding:20px;background:rgba(0,0,0,.22)}
 .threat-case+.threat-case{margin-top:12px}
+.threat-tabs:not([hidden])~.threat-case{margin-top:0}
 .threat-case[hidden]{display:none}
 .threat-line{display:grid;gap:3px;margin:0;padding:0 0 14px}
 .threat-line+.threat-line{border-top:1px solid rgba(255,244,220,.09);padding-top:14px}

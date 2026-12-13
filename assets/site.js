@@ -132,8 +132,11 @@
       });
     });
     tablist.hidden=false;select(tabs[0],false);reserveThreatHeight();
-    var reserveTimer=null;
-    window.addEventListener('resize',function(){clearTimeout(reserveTimer);reserveTimer=setTimeout(reserveThreatHeight,150)});
+    var reserveQueued=false;
+    window.addEventListener('resize',function(){
+      if(reserveQueued)return;reserveQueued=true;
+      requestAnimationFrame(function(){reserveQueued=false;reserveThreatHeight()});
+    });
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserveThreatHeight);
   }
 
