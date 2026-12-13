@@ -670,3 +670,11 @@ html,body{background:var(--bg)}
 .guide-group summary span{float:right;color:var(--mut);font-size:13px;font-weight:600}
 .guide-group .guides{padding:0 12px 12px}
 @media(max-width:900px){.bento{grid-template-columns:1fr}.bento .spb{min-height:0}.bento .spb-in{padding:24px 22px 28px;margin:0}}
+
+/* Homepage X-ray scanner (Dec 13 2026): gold diagnostic glow, CSS only */
+.hero-clean .copy.hero-center::before{content:none}
+.hero-clean .xr-form{position:relative;background:#11131A;border:1px solid rgba(255,255,255,.10)}
+.hero-clean .xr-form::before,.hero-clean .xr-form::after{content:"";position:absolute;pointer-events:none}
+.hero-clean .xr-form::before{z-index:-1;inset:-84px -64px;background:radial-gradient(closest-side,rgba(224,184,106,.14),rgba(224,184,106,.05) 55%,transparent 76%)}
+.hero-clean .xr-form::after{z-index:-2;inset:-96px -76px;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent 78%);mask-image:radial-gradient(closest-side,#000,transparent 78%)}
+.hero-clean .xr-form:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,187,104,.16)}
