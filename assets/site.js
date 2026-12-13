@@ -22,52 +22,121 @@
   if(/Android/i.test(navigator.userAgent)){var a=document.querySelector('[data-t=and]');if(a)a.click()}
 })();
 
-/* Header quick search: guides + wallet/token address routing */
+/* Header quick search: local static index, no network/tracking/storage. */
 (function(){
   var f=document.querySelector('.qs');if(!f)return;
   var inp=f.querySelector('input'),pop=f.querySelector('.qs-pop'),APP='https://app.solportalwallet.com';
-  var items=[];document.querySelectorAll('.panel .item').forEach(function(a){var b=a.querySelector('b'),s=a.querySelector('span');if(b)items.push({h:a.getAttribute('href'),t:b.textContent,d:s?s.textContent:''})});
-  var extra=[['Wallet X-ray','Free wallet safety scan',APP+'/xray'],['Token Check','Check a token before you swap',APP+'/token-check'],['Liquid staking','Stake SOL into JitoSOL or mSOL','/solana-liquid-staking/'],['Open SolPortal','Launch the wallet',APP]];
-  extra.forEach(function(e){if(!items.some(function(i){return i.t===e[0]}))items.push({h:e[2],t:e[0],d:e[1]})});
-  var KW={'Swap':'trade convert usdc usdt jupiter buy sell','Incinerator':'burn rent reclaim close empty spam dust','Wallet X-ray':'scan check safe safety audit','Token Check':'scam rug token honeypot','Liquid staking':'stake staking jitosol msol yield earn','Market':'price chart news','Explore':'dapps apps browse','Open SolPortal':'app launch wallet login'};
-  var seen={};items=items.filter(function(i){var k=i.t;if(seen[k])return false;seen[k]=1;return true});
+  /* [group,title,description,href,keywords] — every route/anchor exists on this site or in its existing app links. */
+  var I=[
+  ['Free tools','Wallet X-ray','Read-only wallet safety scan',APP+'/xray','scan check safe safety audit address approvals scam cleanup'],
+  ['Free tools','Token Check','Check a token before you swap',APP+'/token-check','rug scam honeypot mint freeze liquidity holders coin'],
+  ['Free tools','Survival Radar','How many new Solana pools survive',APP+'/survival-radar','radar pools dead alive data coingecko'],
+  ['Free tools','Wallet Wrapped','Your Solana wallet, wrapped up',APP+'/wrapped','wrapped history recap year'],
+  ['Free tools','Jetton Check','Check a TON coin first',APP+'/jetton-check','ton gram telegram jetton rug scam coin'],
+  ['Free tools','TON X-ray','Read-only TON wallet check',APP+'/ton-xray','ton gram telegram scan wallet safety'],
+  ['Wallet','Swap','Best-route quotes from Jupiter','#swap','trade convert usdc usdt jupiter buy sell fees'],
+  ['Wallet','Market','Live prices, charts and news','#market','price chart news coins'],
+  ['Wallet','Incinerator','Burn dead coins, get SOL back','#burn','burn rent reclaim close empty spam dust cleanup fees'],
+  ['Wallet','Cross-chain swaps','SOL to GRAM and other chains','#cross-chain','bridge gram ton telegram eth btc base convert'],
+  ['Wallet','Telegram wallet','TON-first inside Telegram','#telegram','telegram gram ton mini app bot'],
+  ['Wallet','Explore','Open Solana apps safely','#explore','dapps apps browse'],
+  ['Wallet','Safety','How your keys stay yours','#safety','security keys password passkey face id caps audit'],
+  ['Wallet','Install','Add it to your Home Screen','#install','iphone android safari app download pwa'],
+  ['Wallet','FAQ','Fees, caps and quick answers','#faq','fees caps limits cost beta audit help'],
+  ['Guides','Is my wallet safe?','Free safety check with X-ray','/is-my-solana-wallet-safe/','scam drained approvals security scan'],
+  ['Guides','Free wallet checker','Scan any address with Wallet X-ray','/solana-wallet-checker/','xray address scan safety'],
+  ['Guides','Spot scam tokens','Red flags and how to check','/solana-scam-token-check/','rug honeypot token check fake'],
+  ['Guides','Check a token before buying','Liquidity, authorities and holders','/check-solana-token-before-buying/','rug scam mint freeze token check'],
+  ['Guides','Reclaim rent SOL','Get SOL back from empty token accounts','/reclaim-sol-rent/','burn cleanup close empty accounts money back'],
+  ['Guides','Remove spam tokens','Burn scam airdrops and dead coins','/burn-spam-tokens-solana/','burn cleanup dust junk incinerator'],
+  ['Guides','What is Solana rent?','The refundable account deposit','/what-is-solana-rent/','rent deposit lamports accounts'],
+  ['Guides','Best wallet for spam tokens','Clean up spam and dead tokens','/best-solana-wallet-for-spam-tokens/','burn cleanup compare junk'],
+  ['Guides','Swap SOL to USDC','Step by step with Jupiter quotes','/swap-sol-to-usdc/','trade convert sell stablecoin fees'],
+  ['Guides','Swap SOL to GRAM','Solana to TON, in the wallet','/swap-sol-to-gram/','telegram ton gram bridge cross chain'],
+  ['Guides','Liquid staking','JitoSOL and mSOL explained','/solana-liquid-staking/','stake staking jitosol msol yield earn'],
+  ['Guides','Telegram GRAM wallet','TON-first inside Telegram','/telegram-gram-wallet/','telegram gram ton mini app bot market'],
+  ['Guides','Jetton Check guide','Check a TON coin first','/ton-jetton-check/','ton gram telegram rug scam'],
+  ['Guides','TON wallet checker','Read-only TON X-ray','/ton-wallet-checker/','ton gram telegram scan safety'],
+  ['Guides','List a game coin','For Telegram game builders','/list-telegram-game-coin/','telegram game coin partner listing ton'],
+  ['Guides','Solana wallet for iPhone','Install from Safari','/solana-wallet-iphone/','iphone ios safari install app'],
+  ['Guides','Solana wallet for Android','Install from Chrome','/solana-wallet-android/','android chrome install app'],
+  ['Guides','SolPortal vs Phantom','An honest comparison','/solportal-vs-phantom/','phantom compare alternative'],
+  ['More','Security','Self-review, caps and limits','/security/','security audit caps keys beta'],
+  ['More','Contest','#SolPortalCard contest','/contest/','contest card wrapped'],
+  ['More','Privacy','What SolPortal does not collect','/privacy/','privacy data tracking'],
+  ['More','Terms','Beta terms and fees','/terms/','terms fees caps legal'],
+  ['Platforms','Open the web wallet','Launch SolPortal',APP,'app wallet login web'],
+  ['Platforms','Chrome extension','SolPortal in Chrome','https://chromewebstore.google.com/detail/solportal/ecolbgkaipjfnpoecelagapcodnmkcmi','chrome extension browser install'],
+  ['Platforms','Open in Telegram','@SolPortalWalletbot','https://t.me/SolPortalWalletbot','telegram bot gram ton mini app']
+  ];
+  var QUICK=[0,1,2,19,17,26,38,39];
   var mq=window.matchMedia('(max-width:520px)'),ph=function(){inp.placeholder=mq.matches?'Search or paste':'Search or paste an address'};ph();mq.addEventListener&&mq.addEventListener('change',ph);
   var isAddr=function(v){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)};
-  var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function looksSecret(v){
+    if(v.trim().split(/\s+/).length>=12)return true;
+    if(/^[0-9a-fA-F]{64,}$/.test(v))return true;
+    if(/^[1-9A-HJ-NP-Za-km-z]{64,}$/.test(v))return true;
+    if(/^[A-Za-z0-9+/=_-]{80,}$/.test(v))return true;
+    return false;
+  }
   var links=[],sel=0;
+  function close(){pop.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')}
+  function paint(rows,note){
+    pop.textContent='';links=rows.map(function(x){return x[3]});sel=0;
+    if(note){var n=document.createElement('div');n.className='qs-none';n.textContent=note;pop.appendChild(n)}
+    var group=null;
+    rows.forEach(function(x,n){
+      if(x[0]!==group){group=x[0];var h=document.createElement('div');h.className='qs-h';h.textContent=group;h.setAttribute('aria-hidden','true');pop.appendChild(h)}
+      var a=document.createElement('a');a.href=x[3];a.id='qs-opt-'+n;a.setAttribute('role','option');a.setAttribute('aria-selected',String(n===0));
+      if(n===0)a.className='on';
+      var b=document.createElement('b');b.textContent=x[1];
+      var s=document.createElement('span');s.textContent=x[2];
+      a.appendChild(b);a.appendChild(s);
+      a.addEventListener('mouseenter',function(){select(n)});
+      pop.appendChild(a);
+    });
+    pop.hidden=false;inp.setAttribute('aria-expanded','true');
+    if(rows.length)inp.setAttribute('aria-activedescendant','qs-opt-0');else inp.removeAttribute('aria-activedescendant');
+  }
+  function select(n){
+    var as=pop.querySelectorAll('a');if(!as.length)return;
+    sel=((n%as.length)+as.length)%as.length;
+    as.forEach(function(a,i){a.classList.toggle('on',i===sel);a.setAttribute('aria-selected',String(i===sel))});
+    inp.setAttribute('aria-activedescendant',as[sel].id);
+    as[sel].scrollIntoView({block:'nearest'});
+  }
   function render(){
-    var v=inp.value.trim(),html='';links=[];
-    if(!v){pop.hidden=true;return}
+    var v=inp.value.trim();
+    if(!v){paint(QUICK.map(function(n){return I[n]}));return}
+    if(looksSecret(v)){paint([],'That looks like a secret. Never paste a recovery phrase, private key or raw transaction here.');return}
     if(isAddr(v)){var e=encodeURIComponent(v);
-      links=[[APP+'/xray?address='+e,'Scan as a wallet','Scam tokens and reclaimable SOL'],[APP+'/token-check?address='+e,'Check as a token','Liquidity, authorities, holders']];
-      html='<div class="qs-h">Solana address</div>';
-    }else{
-      if(v.length<2){pop.hidden=true;links=[];return}
-      var q=v.toLowerCase().split(/\s+/).filter(Boolean),ranked=[];
-      items.forEach(function(i){
-        var tw=i.t.toLowerCase().split(/[^a-z0-9]+/),ow=(i.d+' '+(KW[i.t]||'')).toLowerCase().split(/[^a-z0-9]+/),score=0;
-        var ok=q.every(function(w){
-          if(tw.some(function(x){return x.indexOf(w)===0})){score+=10;return true}
-          if(ow.some(function(x){return x.indexOf(w)===0})){score+=3;return true}
-          return false});
-        if(ok){if(i.t.toLowerCase().indexOf(q.join(' '))===0)score+=20;ranked.push([score,i])}
-      });
-      ranked.sort(function(a,b){return b[0]-a[0]});
-      links=ranked.slice(0,4).map(function(r){return [r[1].h,r[1].t,r[1].d]});
-      html=links.length?'':'<div class="qs-none">No match. Try "rent", "swap" or paste an address.</div>';
+      paint([['Solana address','Scan as a wallet','Scam tokens and reclaimable SOL',APP+'/xray?address='+e],
+             ['Solana address','Check as a token','Liquidity, authorities, holders',APP+'/token-check?address='+e]]);
+      return;
     }
-    sel=0;
-    html+=links.map(function(l,n){return '<a href="'+esc(l[0])+'" class="'+(n===0?'on':'')+'" role="option"><b>'+esc(l[1])+'</b><span>'+esc(l[2])+'</span></a>'}).join('');
-    pop.innerHTML=html;pop.hidden=false;
+    var q=v.toLowerCase().split(/[^a-z0-9#]+/).filter(Boolean),ranked=[];
+    if(!q.length){paint([],'No match. Try "rent", "rug" or paste a Solana address.');return}
+    I.forEach(function(i,idx){
+      var tw=i[1].toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      var ow=(i[0]+' '+i[2]+' '+i[4]).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),score=0;
+      var ok=q.every(function(w){
+        if(tw.some(function(x){return x.indexOf(w)===0})){score+=10;return true}
+        if(ow.some(function(x){return x.indexOf(w)===0})){score+=4;return true}
+        if(w.length>2&&(i[1]+' '+i[2]+' '+i[4]).toLowerCase().indexOf(w)>=0){score+=1;return true}
+        return false});
+      if(ok){if(i[1].toLowerCase().indexOf(q.join(' '))===0)score+=20;ranked.push([score,idx,i])}
+    });
+    ranked.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+    var rows=ranked.slice(0,8).map(function(x){return x[2]});
+    paint(rows,rows.length?'':'No match. Try "rent", "rug", "telegram" or paste a Solana address.');
   }
   inp.addEventListener('input',render);inp.addEventListener('focus',render);
   inp.addEventListener('keydown',function(e){
-    var as=pop.querySelectorAll('a');
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!as.length)return;e.preventDefault();as[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:as.length-1))%as.length;as[sel].classList.add('on')}
-    else if(e.key==='Escape'){pop.hidden=true;inp.blur()}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(pop.hidden)render();if(!links.length)return;e.preventDefault();select(sel+(e.key==='ArrowDown'?1:-1))}
+    else if(e.key==='Escape'){close()}
   });
-  f.addEventListener('submit',function(e){e.preventDefault();if(links[sel])window.location.href=links[sel][0]});
-  document.addEventListener('click',function(e){if(!f.contains(e.target))pop.hidden=true});
+  f.addEventListener('submit',function(e){e.preventDefault();if(!pop.hidden&&links[sel])window.location.href=links[sel]});
+  document.addEventListener('click',function(e){if(!f.contains(e.target))close()});
 })();
 
 /* Honest homepage batch: local-only CTA, example tabs, light reveal. No tracking, storage or network. */
