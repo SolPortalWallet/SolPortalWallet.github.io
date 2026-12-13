@@ -69,3 +69,83 @@
   f.addEventListener('submit',function(e){e.preventDefault();if(links[sel])window.location.href=links[sel][0]});
   document.addEventListener('click',function(e){if(!f.contains(e.target))pop.hidden=true});
 })();
+
+/* Honest homepage batch: local-only CTA, example tabs, light reveal. No tracking, storage or network. */
+(function(){
+  /* smart-cta-start */
+  function pickSmartCta(ua,touchPoints){
+    ua=String(ua||'');
+    var APP='https://app.solportalwallet.com',CHROME='https://chromewebstore.google.com/detail/solportal/ecolbgkaipjfnpoecelagapcodnmkcmi',TG='https://t.me/SolPortalWalletbot';
+    if(/Telegram/i.test(ua))return{label:'Open SolPortal in Telegram',href:TG,note:'Detected on this device only.'};
+    var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&touchPoints>1);
+    if(ios){
+      if(/CriOS|FxiOS|EdgiOS/i.test(ua))return{label:'Open the web wallet',href:APP,note:'For the Home Screen install, open it in Safari.'};
+      return{label:'Add to iPhone Home Screen',href:'#install',note:'Safari steps, no app store needed.'};
+    }
+    if(/Android/i.test(ua)){
+      if(/Firefox/i.test(ua))return{label:'Open the web wallet',href:APP,note:'The Firefox extension is in review.'};
+      return{label:'Install on Android',href:'#install',note:'Home Screen steps, no app store needed.'};
+    }
+    if(/Firefox\//i.test(ua))return{label:'Open the web wallet',href:APP,note:'The Firefox extension is in review.'};
+    if(/(Chrome|Chromium)\//i.test(ua)&&!/Edg\//i.test(ua))return{label:'Install the Chrome extension',href:CHROME,note:'Or keep using the web wallet.'};
+    return{label:'Open the web wallet',href:APP,note:''};
+  }
+  /* smart-cta-end */
+  window.SolPortalSmartCta=pickSmartCta;
+  var slot=document.querySelector('[data-smart-cta]');
+  if(slot){
+    var c=pickSmartCta(navigator.userAgent,navigator.maxTouchPoints||0);
+    var a=document.createElement('a');a.href=c.href;a.textContent=c.label;
+    if(/^https:/.test(c.href)&&c.href.indexOf('app.solportalwallet.com')<0){a.target='_blank';a.rel='noopener'}
+    slot.appendChild(a);
+    if(c.note){var n=document.createElement('span');n.textContent=c.note;slot.appendChild(n)}
+    slot.hidden=false;
+  }
+
+  var tablist=document.querySelector('.threat-tabs');
+  if(tablist){
+    var tabs=[].slice.call(tablist.querySelectorAll('[data-threat]'));
+    var cases=tabs.map(function(t){return document.getElementById(t.getAttribute('data-threat'))}).filter(Boolean);
+    function reserveThreatHeight(){
+      var current=cases.filter(function(c){return !c.hidden})[0]||cases[0],max=0;
+      cases.forEach(function(c){c.style.minHeight=''});
+      cases.forEach(function(c){cases.forEach(function(x){x.hidden=x!==c});max=Math.max(max,Math.ceil(c.getBoundingClientRect().height))});
+      cases.forEach(function(c){c.style.minHeight=max+'px';c.hidden=c!==current});
+    }
+    function select(tab,focus){
+      tabs.forEach(function(t){
+        var on=t===tab,p=document.getElementById(t.getAttribute('data-threat'));
+        t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;
+        if(p)p.hidden=!on;
+      });
+      if(focus)tab.focus();
+    }
+    tabs.forEach(function(tab,i){
+      tab.addEventListener('click',function(){select(tab,false)});
+      tab.addEventListener('keydown',function(e){
+        var j=null;
+        if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+        else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;
+        else if(e.key==='Home')j=0;
+        else if(e.key==='End')j=tabs.length-1;
+        if(j!==null){e.preventDefault();select(tabs[j],true)}
+      });
+    });
+    tablist.hidden=false;select(tabs[0],false);reserveThreatHeight();
+    var reserveTimer=null;
+    window.addEventListener('resize',function(){clearTimeout(reserveTimer);reserveTimer=setTimeout(reserveThreatHeight,150)});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserveThreatHeight);
+  }
+
+  if(document.querySelector('.hero-clean')&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var els=[].slice.call(document.querySelectorAll('.feature,.honest-panel,.bento .spb,.install .steps'));
+    if(els.length){
+      document.documentElement.classList.add('reveal-ready');
+      els.forEach(function(el){el.classList.add('reveal')});
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('reveal-in');io.unobserve(e.target)}});
+      },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }
+})();

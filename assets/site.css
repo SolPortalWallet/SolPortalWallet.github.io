@@ -678,3 +678,40 @@ html,body{background:var(--bg)}
 .hero-clean .xr-form::before{z-index:-1;inset:-84px -64px;background:radial-gradient(closest-side,rgba(224,184,106,.14),rgba(224,184,106,.05) 55%,transparent 76%)}
 .hero-clean .xr-form::after{z-index:-2;inset:-96px -76px;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent 78%);mask-image:radial-gradient(closest-side,#000,transparent 78%)}
 .hero-clean .xr-form:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,187,104,.16)}
+
+/* Honest homepage batch (Dec 13 2026): examples, key flow, smart CTA, light motion */
+.smart-cta{margin:16px 0 0}
+.smart-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(224,184,106,.5);border-radius:999px;color:#e0b86a;background:rgba(224,184,106,.07);font-weight:700;font-size:15px}
+.smart-cta a:hover{border-color:#e0b86a;background:rgba(224,184,106,.12)}
+.smart-cta span{display:block;margin-top:7px;color:var(--mut);font-size:13px}
+.honest-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;margin-top:18px;align-items:stretch}
+.honest-panel{position:relative;overflow:hidden;background:radial-gradient(420px 180px at 15% 0%,rgba(224,184,106,.09),transparent 70%),#11131A;border:1px solid rgba(255,255,255,.10);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,38px)}
+.honest-panel h3{font-family:var(--display);font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 0}
+.honest-intro{color:var(--mut);margin:14px 0 20px}
+.threat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.threat-tabs[hidden]{display:none}
+.threat-tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(224,184,106,.35);background:transparent;color:var(--txt2);font-weight:700;font-size:14px;cursor:pointer}
+.threat-tabs button[aria-selected="true"]{background:#e0b86a;border-color:#e0b86a;color:#160f04}
+.threat-case{min-height:232px;border:1px solid rgba(255,244,220,.12);border-radius:18px;padding:20px;background:rgba(0,0,0,.22)}
+.threat-case+.threat-case{margin-top:12px}
+.threat-case[hidden]{display:none}
+.threat-line{display:grid;gap:3px;margin:0;padding:0 0 14px}
+.threat-line+.threat-line{border-top:1px solid rgba(255,244,220,.09);padding-top:14px}
+.threat-line span{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.threat-line b{font-size:16px;line-height:1.45}
+.threat-verdict{margin:4px 0 0;padding:13px 15px;border-radius:12px;font-weight:700;font-size:15px}
+.threat-verdict.ok{color:#b9e8c9;background:rgba(64,145,92,.14);border:1px solid rgba(105,190,135,.28)}
+.threat-verdict.stop{color:#f2c0b6;background:rgba(165,62,45,.15);border:1px solid rgba(215,110,90,.3)}
+.honest-note{color:var(--mut);font-size:14px;line-height:1.6;margin:18px 0 0}
+.honest-note a{color:#e0b86a;font-weight:700;text-underline-offset:3px}
+.key-flow{min-height:262px;list-style:none;counter-reset:keyflow;margin:24px 0 0;padding:0;position:relative}
+.key-flow::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:1px;background:linear-gradient(rgba(224,184,106,.65),rgba(224,184,106,.12))}
+.key-flow li{counter-increment:keyflow;position:relative;display:grid;gap:2px;padding:0 0 22px 58px}
+.key-flow li:last-child{padding-bottom:2px}
+.key-flow li::before{content:counter(keyflow);position:absolute;left:0;top:-2px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(224,184,106,.55);background:#17130c;color:#e0b86a;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,244,220,.12)}
+.key-flow b{font-size:16px}
+.key-flow span{color:var(--mut);font-size:14px;line-height:1.5}
+html.reveal-ready .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+html.reveal-ready .reveal.reveal-in{opacity:1;transform:none}
+@media(max-width:900px){.honest-grid{grid-template-columns:1fr}.threat-tabs button{flex:1 1 auto;padding:0 12px}}
+@media(prefers-reduced-motion:reduce){html.reveal-ready .reveal{opacity:1;transform:none;transition:none}}
