@@ -652,3 +652,21 @@ html,body{background:var(--bg)}
 .hero-platforms span{opacity:.75}
 .hero-clean .device{box-shadow:0 0 0 1px rgba(224,184,106,.28),0 34px 90px -34px rgba(0,0,0,.9),0 0 70px -28px rgba(224,184,106,.45)}
 @media(max-width:900px){.hero-clean{padding:56px 0 64px !important}.hero-clean .h1{max-width:none}}
+
+/* Homepage batch 2 (Dec 13 2026): bento, collapsed guides, focused hero */
+.hero-platforms{display:flex;flex-wrap:wrap;gap:8px}
+.hero-platforms span{opacity:1;border:1px solid rgba(224,184,106,.32);border-radius:999px;padding:5px 12px;color:#e8dfca;background:rgba(224,184,106,.06)}
+.hero-platforms .pill-muted{opacity:.68}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bento .spb{margin:0;min-height:340px;display:flex}
+.bento .spb-in{padding:36px 34px;max-width:none;margin:0;justify-content:flex-end}
+.bento .spb .h2{font-size:clamp(28px,3vw,38px)}
+.bento .spb .lede{font-size:16px}
+.bento .spb-art{width:100%;opacity:.42 !important;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 78%);mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+.bento-tools{text-align:center;margin-top:22px}
+.guide-group{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.guide-group summary{cursor:pointer;padding:18px 22px;font-weight:700;color:#e0b86a;list-style:none}
+.guide-group summary::-webkit-details-marker{display:none}
+.guide-group summary span{float:right;color:var(--mut);font-size:13px;font-weight:600}
+.guide-group .guides{padding:0 12px 12px}
+@media(max-width:900px){.bento{grid-template-columns:1fr}.bento .spb{min-height:0}.bento .spb-in{padding:24px 22px 28px;margin:0}}
