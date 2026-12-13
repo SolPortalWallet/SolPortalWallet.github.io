@@ -42,7 +42,7 @@
   ['Wallet','Explore','Open Solana apps safely','#explore','dapps apps browse'],
   ['Wallet','Safety','How your keys stay yours','#safety','security keys password passkey face id caps audit'],
   ['Wallet','Install','Add it to your Home Screen','#install','iphone android safari app download pwa'],
-  ['Wallet','FAQ','Fees, caps and quick answers','#faq','fees caps limits cost beta audit help'],
+  ['Wallet','FAQ','Fees, caps, keys and recovery','/faq/','fees caps limits cost beta audit help password recovery phrase chrome privacy support'],
   ['Guides','Is my wallet safe?','Free safety check with X-ray','/is-my-solana-wallet-safe/','scam drained approvals security scan'],
   ['Guides','Free wallet checker','Scan any address with Wallet X-ray','/solana-wallet-checker/','xray address scan safety'],
   ['Guides','Spot scam tokens','Red flags and how to check','/solana-scam-token-check/','rug honeypot token check fake'],
