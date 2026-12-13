@@ -53,10 +53,14 @@
 <table><thead><tr><th>Action</th><th>Limit per transaction</th></tr></thead><tbody>
 <tr><td>Send SOL</td><td>1 SOL</td></tr>
 <tr><td>In-app swap</td><td>2 SOL of value</td></tr>
-<tr><td>Staking</td><td>0.5 SOL</td></tr>
+<tr><td>Staking (temporarily blocked before signing, December 13, 2026)</td><td>0.5 SOL cap in code</td></tr>
 <tr><td>dApp approvals</td><td>0.5 SOL</td></tr>
-<tr><td>Cross-chain (being added)</td><td>1 SOL</td></tr>
+<tr><td>Cross-chain SOL deposit</td><td>1 SOL</td></tr>
+<tr><td>Send GRAM / TON Connect payment</td><td>75 GRAM</td></tr>
+<tr><td>Send USDT on TON</td><td>50 USDT</td></tr>
+<tr><td>Telegram Market buy</td><td>25 GRAM; fixed per-coin caps on sells</td></tr>
 </tbody></table>
+<p>Telegram is TON-first, with Solana in-app under Assets. The TON Connect wallet-list application is in review, not approved or listed. No mainnet Market fill is claimed here.</p>
 <p>If a transaction's value can't be priced, it is refused rather than let through.</p>
 
 <h2>What we collect, and what we don't</h2>
@@ -73,7 +77,7 @@
 <table><thead><tr><th>Service</th><th>What it receives</th></tr></thead><tbody>
 <tr><td>Helius (Solana RPC and data)</td><td>Public addresses and signed transactions, through our server</td></tr>
 <tr><td>Jupiter (swaps)</td><td>Token pair, amount and your public address, through our server</td></tr>
-<tr><td>Instaswap (cross-chain, being added)</td><td>Amount, the destination address you enter, your Solana address for refunds, and your IP address</td></tr>
+<tr><td>Instaswap (cross-chain)</td><td>Amount, the destination address you enter, your Solana address for refunds, and your IP address</td></tr>
 <tr><td>Price and market data (CoinGecko, DexScreener and similar)</td><td>Token addresses, from our server</td></tr>
 <tr><td>Telegram</td><td>Its own signed launch data, checked by our server</td></tr>
 <tr><td>Vercel (hosting and Web Analytics)</td><td>Standard request data, and cookieless page-view stats from the web app</td></tr>
