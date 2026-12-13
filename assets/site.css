@@ -639,6 +639,7 @@ html,body{background:var(--bg)}
 .hero-paths{margin-top:14px;font-size:14px;line-height:1.7}
 .hero-paths a{color:var(--gold,#e0b86a);font-weight:700;text-underline-offset:3px}
 .hero-beta{margin-top:8px;font-size:13px;opacity:.78}
+.hero-beta a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.hero .hb-frame{max-height:190px}.hero{padding-top:0}}
 
 /* Clean homepage (Dec 13 2026): one action, more air, engraved gold kept */
