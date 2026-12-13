@@ -632,3 +632,11 @@ html,body{background:var(--bg)}
 
 .spb.art-xchain .spb-art{background-image:url(/assets/art-xchain-800.webp);background-size:auto 100%;background-position:right center;opacity:.95;animation:none}
 .spb.art-telegram .spb-art{background-image:url(/assets/art-telegram-800.webp);background-size:auto 100%;background-position:right center;opacity:.95;animation:none}
+
+/* Truth-pass hero: keep H1 and scan box in reach */
+.hero .hb-frame{max-height:min(34vh,340px)}
+.hero .hb-frame img{object-position:center 42%}
+.hero-paths{margin-top:14px;font-size:14px;line-height:1.7}
+.hero-paths a{color:var(--gold,#e0b86a);font-weight:700;text-underline-offset:3px}
+.hero-beta{margin-top:8px;font-size:13px;opacity:.78}
+@media(max-width:640px){.hero .hb-frame{max-height:190px}.hero{padding-top:0}}

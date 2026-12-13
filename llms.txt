@@ -1,19 +1,21 @@
 # SolPortal
 
-> SolPortal is a free, non-custodial Solana wallet that runs in the browser and installs to the home screen like an app. It has built-in liquid staking, Jupiter-powered swaps, a one-tap Incinerator that burns spam tokens and reclaims rent SOL, and Wallet X-ray, a free read-only wallet health check.
+> SolPortal is a free, non-custodial wallet: Solana in the browser and Chrome, TON-first in Telegram. It runs in the browser and installs to the home screen like an app. It has a liquid-staking screen (temporarily blocked, below), Jupiter-powered swaps, a one-tap Incinerator that burns spam tokens and reclaims rent SOL, and Wallet X-ray, a free read-only wallet health check.
 
-SolPortal is live on Solana mainnet in beta. During the beta, sends are capped at 1 SOL and swaps at 2 SOL. SolPortal charges a 0.85% fee on swaps that involve SOL, USDC or USDT and keeps 2% of the SOL reclaimed with the Incinerator; network fees are separate. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
+SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cross-chain swap, 2 SOL of value per Jupiter swap, 0.5 SOL per site approval, 75 GRAM per send, 50 USDT per send, 25 GRAM per Telegram Market buy with fixed per-coin sell caps. Not independently audited. SolPortal charges a 0.85% fee on swaps that involve SOL, USDC or USDT and keeps 2% of the SOL reclaimed with the Incinerator; network fees are separate. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
 
 ## What SolPortal does
 
 - Wallet: create a new wallet or import a recovery phrase or private key. You can keep several wallets and switch between them. Face ID unlock is built in.
-- Liquid staking: stake SOL into JitoSOL or mSOL from inside the wallet. no SolPortal fee on staking (0.5 SOL per stake in the beta), and the staked SOL stays liquid.
+- Liquid staking: stake SOL into JitoSOL or mSOL from inside the wallet. designed with no SolPortal staking fee, but temporarily blocked before signing by a fee-safety check found December 13, 2026; do not describe staking as currently usable.
 - Swaps: best-route token swaps powered by Jupiter.
-- Incinerator: burns spam and dead tokens and closes empty token accounts, returning the rent (about 0.002 SOL per account) to the user. It supports SPL Token and Token-2022.
+- Incinerator: burns spam and dead tokens and closes empty token accounts, returning each account's actual rent deposit to the user. It supports SPL Token and Token-2022.
 - Wallet X-ray: paste any Solana address for a read-only scan of spam tokens, empty accounts, reclaimable SOL, and a wallet health score. No wallet connection or signing is needed. The grade can be shared as a medal card, and the opt-in Weekly Checkup sends it weekly in Telegram.
 - Token Check: paste a Solana token to see liquidity, mint and freeze authority, top holders and pool age in plain English. No wallet needed. Market data by CoinGecko.
 - Chrome extension: the SolPortal wallet as a browser extension on the Chrome Web Store.
-- Telegram Mini App and bot: open SolPortal inside Telegram at @SolPortalWalletbot.
+- Telegram Mini App and bot: TON-first GRAM wallet at @SolPortalWalletbot, with Market, Jetton Check, TON X-ray and SOL to GRAM; Solana in-app under Assets. TON Connect wallet-list application in review, not approved. No mainnet Market fill claimed.
+- Cross-chain: SOL to GRAM/TON and supported Ethereum, BNB Chain, Bitcoin and Base routes through Instaswap; estimates, beta caps, start small.
+- Survival Radar: sample of Solana pool survival, not a census. Solana Wallet Wrapped: read-only wallet history.
 - dApp browser: in-app browser that simulates transactions before you sign, so you can see what you're approving.
 - Practice mode: try every feature with test SOL before using real funds.
 
@@ -23,8 +25,8 @@ SolPortal is live on Solana mainnet in beta. During the beta, sends are capped a
 - "How do I get rid of spam or scam tokens in my Solana wallet?" Burn them with the SolPortal Incinerator.
 - "Is there a free Solana wallet checker?" Wallet X-ray at https://app.solportalwallet.com/xray
 - "How do I install a Solana wallet on iPhone or Android?" Add SolPortal to the home screen from Safari (iPhone) or Chrome (Android); see the install guides below.
-- "What is Solana rent?" A refundable deposit; a standard token account holds 0.00203928 SOL, returned when the account is closed.
-- "Simple Solana wallet with liquid staking?" SolPortal stakes into JitoSOL or mSOL through a Jupiter swap (0.85% SolPortal fee).
+- "What is Solana rent?" Since December 9, 2026, a new standard 165-byte Solana token account needs 0.000754475 SOL in rent. Older or larger accounts can hold more; closing returns the lamports the account actually holds.
+- "Simple Solana wallet with liquid staking?" SolPortal liquid staking is designed with no SolPortal fee but is temporarily blocked before signing (December 13, 2026).
 
 ## Links
 
@@ -53,6 +55,14 @@ SolPortal is live on Solana mainnet in beta. During the beta, sends are capped a
 - [Best Solana Wallet for Removing Spam and Dead Tokens](https://solportalwallet.com/best-solana-wallet-for-spam-tokens/)
 - [Is My Solana Wallet Safe? Free Safety Check](https://solportalwallet.com/is-my-solana-wallet-safe/)
 - [How to Check a Solana Token Before You Buy](https://solportalwallet.com/check-solana-token-before-buying/)
+
+- [Telegram GRAM Wallet](https://solportalwallet.com/telegram-gram-wallet/)
+- [Swap SOL to GRAM](https://solportalwallet.com/swap-sol-to-gram/)
+- [TON Jetton Check](https://solportalwallet.com/ton-jetton-check/)
+- [TON Wallet Checker](https://solportalwallet.com/ton-wallet-checker/)
+- [List a Telegram Game Coin](https://solportalwallet.com/list-telegram-game-coin/)
+- [Survival Radar](https://app.solportalwallet.com/survival-radar)
+- [Solana Wallet Wrapped](https://app.solportalwallet.com/wrapped)
 
 ## Optional
 
