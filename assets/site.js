@@ -71,7 +71,64 @@
   ['Wallet','Fees and limits','Fees and beta caps, dated','/fees/','fees caps limits cost price 0.85 incinerator ston dedust beta maximum']
   ];
   var QUICK=[0,1,2,19,17,26,38,39];
-  var mq=window.matchMedia('(max-width:520px)'),ph=function(){inp.placeholder=mq.matches?'Search or paste':'Search or paste an address'};ph();mq.addEventListener&&mq.addEventListener('change',ph);
+  var phShort='Search or paste',phLong='Search or paste an address';
+  var msgSecret='That looks like a secret. Never paste a recovery phrase, private key or raw transaction here.';
+  var msgNoneShort='No match. Try "rent", "rug" or paste a Solana address.';
+  var msgNoneLong='No match. Try "rent", "rug", "telegram" or paste a Solana address.';
+  var gAddr='Solana address',tWallet='Scan as a wallet',dWallet='Scam tokens and reclaimable SOL',tToken='Check as a token',dToken='Liquidity, authorities, holders';
+  if(document.documentElement.lang==='ru'){
+    var RU={
+      'Wallet X-ray':['Бесплатные инструменты','Рентген кошелька','Проверка кошелька только для чтения','рентген скан адрес проверка'],
+      'Token Check':['Бесплатные инструменты','Проверка токена','Проверить токен до обмена','токен ликвидность права'],
+      'Survival Radar':['Бесплатные инструменты','Радар выживания','Как держатся новые пулы Solana','радар пулы'],
+      'Wallet Wrapped':['Бесплатные инструменты','Итоги кошелька','Год кошелька Solana','итоги год'],
+      'Jetton Check':['Бесплатные инструменты','Проверка Jetton','Сначала проверить монету TON','jetton тон'],
+      'TON X-ray':['Бесплатные инструменты','Рентген TON','Проверка кошелька TON только для чтения','тон рентген'],
+      'Swap':['Кошелёк','Обмен','Котировки лучшего маршрута от Jupiter','обмен jupiter комиссия'],
+      'Market':['Кошелёк','Рынок','Живые цены, графики и новости','рынок цена'],
+      'Incinerator':['Кошелёк','Сжигание','Сжечь мёртвые монеты и вернуть SOL','сжигание рента мусор'],
+      'Cross-chain swaps':['Кошелёк','Кросс-чейн обмены','SOL в GRAM и другие сети','кросс gram ton'],
+      'Telegram wallet':['Кошелёк','Кошелёк Telegram','В Telegram сначала TON','телеграм gram ton'],
+      'Explore':['Кошелёк','Обзор','Приложения Solana: смотреть запрос до подписи','обзор приложения'],
+      'Safety':['Кошелёк','Ключи','Как ключи остаются у вас','ключи пароль'],
+      'Install':['Кошелёк','Установка','Добавить на экран «Домой»','установка iphone android'],
+      'FAQ':['Кошелёк','Вопросы','Комиссии, лимиты, ключи и восстановление','комиссии лимиты бета'],
+      'Is my wallet safe?':['Гайды','В порядке ли мой кошелёк?','Бесплатная проверка рентгеном','проверка кошелёк'],
+      'Free wallet checker':['Гайды','Бесплатная проверка кошелька','Проверка любого адреса рентгеном','рентген адрес'],
+      'Spot scam tokens':['Гайды','Распознать обманные токены','Тревожные признаки и как проверить','обман токен'],
+      'Check a token before buying':['Гайды','Проверить токен до покупки','Ликвидность, права и держатели','токен покупка'],
+      'Reclaim rent SOL':['Гайды','Вернуть ренту SOL','Вернуть SOL с пустых счетов токенов','рента вернуть'],
+      'Remove spam tokens':['Гайды','Убрать мусорные токены','Сжечь обманные раздачи и мёртвые монеты','мусор сжечь'],
+      'What is Solana rent?':['Гайды','Что такое рента Solana?','Возвратный депозит за счёт','рента депозит'],
+      'Best wallet for spam tokens':['Гайды','Кошелёк для мусорных токенов','Убрать мусор и мёртвые токены','мусор кошелёк'],
+      'Swap SOL to USDC':['Гайды','Обмен SOL на USDC','По шагам с котировками Jupiter','обмен usdc'],
+      'Swap SOL to GRAM':['Гайды','Обмен SOL на GRAM','Из Solana в TON, внутри кошелька','gram ton'],
+      'Liquid staking':['Гайды','Ликвидный стейкинг','Что такое JitoSOL и mSOL','стейкинг jitosol'],
+      'Telegram GRAM wallet':['Гайды','Кошелёк GRAM в Telegram','В Telegram сначала TON','грам телеграм'],
+      'Jetton Check guide':['Гайды','Гайд: проверка Jetton','Сначала проверить монету TON','jetton'],
+      'TON wallet checker':['Гайды','Проверка кошелька TON','Рентген TON только для чтения','тон рентген'],
+      'List a game coin':['Гайды','Добавить игровую монету','Для авторов игр в Telegram','игра монета'],
+      'Solana wallet for iPhone':['Гайды','Кошелёк Solana для iPhone','Установка из Safari','iphone safari'],
+      'Solana wallet for Android':['Гайды','Кошелёк Solana для Android','Установка из Chrome','android chrome'],
+      'SolPortal vs Phantom':['Гайды','SolPortal и Phantom','Честное сравнение','phantom сравнение'],
+      'Security':['Ещё','Безопасность','Внутренняя проверка, лимиты','защита лимиты'],
+      'Contest':['Ещё','Конкурс','Конкурс макетов карт','конкурс'],
+      'Privacy':['Ещё','Конфиденциальность','Чего SolPortal не собирает','конфиденциальность'],
+      'Terms':['Ещё','Условия','Условия беты и комиссии','условия комиссии'],
+      'Open the web wallet':['Площадки','Открыть веб-кошелёк','Запустить SolPortal','кошелёк веб'],
+      'Chrome extension':['Площадки','Расширение Chrome','SolPortal в Chrome','chrome расширение'],
+      'Open in Telegram':['Площадки','Открыть в Telegram','@SolPortalWalletbot','телеграм бот'],
+      'Fees and limits':['Кошелёк','Комиссии и лимиты','Комиссии и лимиты беты','комиссии 0.85 лимиты']
+    };
+    I.forEach(function(row){var t=RU[row[1]];if(t){row[0]=t[0];row[1]=t[1];row[2]=t[2];row[4]=row[4]+' '+t[3]}});
+    phShort='Поиск или адрес';
+    phLong='Поиск или вставьте адрес';
+    msgSecret='Похоже на секрет. Не вставляйте сюда фразу восстановления, закрытый ключ или сырую транзакцию.';
+    msgNoneShort='Ничего не нашлось. Попробуйте «рента», «скам» или вставьте адрес Solana.';
+    msgNoneLong='Ничего не нашлось. Попробуйте «рента», «скам», «телеграм» или вставьте адрес Solana.';
+    gAddr='Адрес Solana';tWallet='Проверить как кошелёк';dWallet='Мусорные токены и SOL, который можно вернуть';tToken='Проверить как токен';dToken='Ликвидность, права, держатели';
+  }
+  var mq=window.matchMedia('(max-width:520px)'),ph=function(){inp.placeholder=mq.matches?phShort:phLong};ph();mq.addEventListener&&mq.addEventListener('change',ph);
   var isAddr=function(v){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)};
   function looksSecret(v){
     if(v.trim().split(/\s+/).length>=12)return true;
@@ -109,17 +166,17 @@
   function render(){
     var v=inp.value.trim();
     if(!v){paint(QUICK.map(function(n){return I[n]}));return}
-    if(looksSecret(v)){paint([],'That looks like a secret. Never paste a recovery phrase, private key or raw transaction here.');return}
+    if(looksSecret(v)){paint([],msgSecret);return}
     if(isAddr(v)){var e=encodeURIComponent(v);
-      paint([['Solana address','Scan as a wallet','Scam tokens and reclaimable SOL',APP+'/xray?address='+e],
-             ['Solana address','Check as a token','Liquidity, authorities, holders',APP+'/token-check?address='+e]]);
+      paint([[gAddr,tWallet,dWallet,APP+'/xray?address='+e],
+             [gAddr,tToken,dToken,APP+'/token-check?address='+e]]);
       return;
     }
-    var q=v.toLowerCase().split(/[^a-z0-9#]+/).filter(Boolean),ranked=[];
-    if(!q.length){paint([],'No match. Try "rent", "rug" or paste a Solana address.');return}
+    var q=v.toLowerCase().split(/[^a-z0-9#\u0400-\u04FF]+/).filter(Boolean),ranked=[];
+    if(!q.length){paint([],msgNoneShort);return}
     I.forEach(function(i,idx){
-      var tw=i[1].toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-      var ow=(i[0]+' '+i[2]+' '+i[4]).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),score=0;
+      var tw=i[1].toLowerCase().split(/[^a-z0-9\u0400-\u04FF]+/).filter(Boolean);
+      var ow=(i[0]+' '+i[2]+' '+i[4]).toLowerCase().split(/[^a-z0-9\u0400-\u04FF]+/).filter(Boolean),score=0;
       var ok=q.every(function(w){
         if(tw.some(function(x){return x.indexOf(w)===0})){score+=10;return true}
         if(ow.some(function(x){return x.indexOf(w)===0})){score+=4;return true}
@@ -129,7 +186,7 @@
     });
     ranked.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
     var rows=ranked.slice(0,8).map(function(x){return x[2]});
-    paint(rows,rows.length?'':'No match. Try "rent", "rug", "telegram" or paste a Solana address.');
+    paint(rows,rows.length?'':msgNoneLong);
   }
   inp.addEventListener('input',render);inp.addEventListener('focus',render);
   inp.addEventListener('keydown',function(e){
@@ -221,4 +278,27 @@
       els.forEach(function(el){io.observe(el)});
     }
   }
+})();
+
+/* Language: first browser language only. Saved choice wins. No redirect, no IP, no network. */
+(function(){
+  var KEY='solportal-lang';
+  function read(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function write(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  document.querySelectorAll('[data-set-lang]').forEach(function(el){
+    el.addEventListener('click',function(){write(el.getAttribute('data-set-lang'))});
+  });
+  var offer=document.getElementById('lang-offer');
+  var stay=document.querySelector('[data-lang-stay]');
+  if(stay)stay.addEventListener('click',function(){write(stay.getAttribute('data-lang-stay'));if(offer)offer.hidden=true});
+  if(!offer)return;
+  var saved=read();
+  if(saved==='en'||saved==='ru')return;
+  var list=[];
+  try{
+    if(navigator.languages&&navigator.languages.length)list=Array.prototype.slice.call(navigator.languages);
+    else if(navigator.language)list=[navigator.language];
+  }catch(e){return}
+  var primary=list.length?String(list[0]||''):'';
+  if(/^ru\b/i.test(primary))offer.hidden=false;
 })();

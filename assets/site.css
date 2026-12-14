@@ -759,3 +759,21 @@ html.reveal-ready .reveal.reveal-in{opacity:1;transform:none}
 .hero-platforms i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){.hero-platforms a{font-size:13px;gap:6px;padding:7px 6px}.hero-platforms i{width:27px;height:27px;flex-basis:27px}}
 .xray-example b{display:block;margin-top:7px;color:#e0b86a;font-size:13px}
+
+/* Language switcher. Choice is a real link; nothing here redirects. */
+.nav .qs{min-width:0}
+.lang{display:inline-flex;align-items:center;flex:none;height:36px;margin-left:8px;padding:2px;border-radius:999px;border:1px solid rgba(226,187,104,.55);background:linear-gradient(180deg,rgba(244,212,141,.18),rgba(201,151,63,.05));box-shadow:inset 0 1px 0 rgba(255,244,214,.35),0 1px 0 rgba(0,0,0,.55)}
+.lang a{min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:999px;color:#e2bb68;font:600 11px/1 var(--sans);letter-spacing:.08em;text-decoration:none}
+.lang a[aria-current="page"]{background:linear-gradient(180deg,#f4d48d,#c9973f);color:#160f04;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px rgba(90,60,16,.35)}
+.lang a:hover{color:#fff6df}
+.lang a[aria-current="page"]:hover{color:#160f04}
+.lang-offer{background:linear-gradient(90deg,#14110c,#221c12 50%,#14110c);border-bottom:1px solid rgba(226,187,104,.38)}
+.lang-offer[hidden]{display:none !important}
+.lang-offer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:48px;padding-top:8px;padding-bottom:8px}
+.lang-offer p{margin:0;flex:1 1 180px;color:var(--txt2);font-size:14px;line-height:1.35}
+.lang-offer a,.lang-offer button{appearance:none;-webkit-appearance:none;flex:none;height:36px;padding:0 14px;border-radius:999px;font:600 13px/1 var(--sans);cursor:pointer}
+.lang-offer a{display:inline-flex;align-items:center;background:linear-gradient(180deg,#efcd82,#d3a14c);color:#160f04;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.lang-offer button{background:transparent;color:#e2bb68;border:1px solid rgba(226,187,104,.5)}
+html[lang="ru"] .eyebrow{letter-spacing:.04em}
+@media(max-width:960px){.links{gap:6px}}
+@media(max-width:420px){.lang{margin-left:6px;height:34px}.lang a{height:28px;padding:0 6px;min-width:26px}.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
