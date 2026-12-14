@@ -102,8 +102,8 @@ button{font:inherit}
 @media(max-width:960px){
   .links .dd,.links>a.l,.links>.btn{display:none}
   .burger{display:grid}
-  .mobile{display:block;overflow:hidden;max-height:0;transition:max-height .3s ease}
-  .nav.open .mobile{max-height:85vh;overflow:auto;border-top:1px solid var(--line)}
+  .mobile{display:block;overflow:hidden;max-height:0;visibility:hidden;transition:max-height .3s ease,visibility 0s .3s}
+  .nav.open .mobile{max-height:85vh;overflow:auto;visibility:visible;transition:max-height .3s ease,visibility 0s;border-top:1px solid var(--line)}
   .mobile .wrap{padding-top:8px;padding-bottom:24px}
   .mgroup{border-bottom:1px solid var(--line)}
   .mgroup>button{width:100%;background:none;border:0;color:var(--txt);font-size:17px;font-weight:600;padding:16px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
@@ -343,7 +343,7 @@ button{font:inherit}
 .qs-pop a b{font-weight:600;font-size:14px}.qs-pop a span{font-size:12.5px;color:var(--mut)}
 .qs-pop .qs-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:8px 12px 4px}
 .qs-pop .qs-none{padding:12px;color:var(--mut);font-size:13.5px}
-@media(max-width:960px){.nav .bar{position:relative}.qs{position:static;margin:0 10px;max-width:none}.qs-pop{top:calc(100% - 4px);left:12px;right:12px;min-width:0}}
+@media(max-width:960px){.nav .bar{position:relative}.nav .brand{flex:none}.qs{position:static;margin:0 10px;max-width:none}.qs-pop{top:calc(100% + 8px);left:12px;right:12px;min-width:0;max-height:min(400px,calc(100vh - 88px));max-height:min(400px,calc(100dvh - 88px))}}
 @media(max-width:420px){.qs input{font-size:16px;height:40px;padding-left:32px}.qs input::placeholder{font-size:13.5px}.qs-i{margin:0 -26px 0 10px}.brand{font-size:17px}.nav .bar{gap:0}}
 
 /* Hero headline: keep "SOL you can reclaim." together */
@@ -775,5 +775,10 @@ html.reveal-ready .reveal.reveal-in{opacity:1;transform:none}
 .lang-offer a{display:inline-flex;align-items:center;background:linear-gradient(180deg,#efcd82,#d3a14c);color:#160f04;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .lang-offer button{background:transparent;color:#e2bb68;border:1px solid rgba(226,187,104,.5)}
 html[lang="ru"] .eyebrow{letter-spacing:.04em}
-@media(max-width:960px){.links{gap:6px}}
-@media(max-width:420px){.lang{margin-left:6px;height:44px}.lang a{height:38px;padding:0 7px;min-width:32px}.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
+/* Mobile: language lives at the top of the menu, so the header is brand, search, burger. */
+.mlang{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:12px 0;border-bottom:1px solid var(--line)}
+.mlang>span{font-size:17px;font-weight:600;color:var(--txt)}
+.mlang .lang{margin:0;height:50px;padding:2px}
+.mlang .lang a{min-width:68px;height:44px;padding:0 16px;font-size:12px}
+@media(max-width:960px){.links{gap:6px}.bar .lang{display:none}}
+@media(max-width:420px){.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
