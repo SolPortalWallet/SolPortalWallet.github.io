@@ -776,4 +776,4 @@ html.reveal-ready .reveal.reveal-in{opacity:1;transform:none}
 .lang-offer button{background:transparent;color:#e2bb68;border:1px solid rgba(226,187,104,.5)}
 html[lang="ru"] .eyebrow{letter-spacing:.04em}
 @media(max-width:960px){.links{gap:6px}}
-@media(max-width:420px){.lang{margin-left:6px;height:34px}.lang a{height:28px;padding:0 6px;min-width:26px}.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
+@media(max-width:420px){.lang{margin-left:6px;height:44px}.lang a{height:38px;padding:0 7px;min-width:32px}.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}

@@ -70,3 +70,10 @@ SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cr
 - Telegram: https://t.me/SolPortalChannel
 - TikTok: https://www.tiktok.com/@solportalwallet
 - Instagram: https://www.instagram.com/solportalwallet
+
+## Russian
+
+- [Главная на русском](https://solportalwallet.com/ru/)
+- [Рентген кошелька Solana](https://solportalwallet.com/ru/solana-wallet-checker/)
+- [Проверка токена Solana до покупки](https://solportalwallet.com/ru/check-solana-token-before-buying/)
+- [Кошелёк GRAM в Telegram](https://solportalwallet.com/ru/telegram-gram-wallet/)
