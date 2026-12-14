@@ -77,6 +77,12 @@
   var msgNoneLong='No match. Try "rent", "rug", "telegram" or paste a Solana address.';
   var gAddr='Solana address',tWallet='Scan as a wallet',dWallet='Scam tokens and reclaimable SOL',tToken='Check as a token',dToken='Liquidity, authorities, holders';
   if(document.documentElement.lang==='ru'){
+    var RU_PAGE={
+      'Free wallet checker':'/ru/solana-wallet-checker/',
+      'Check a token before buying':'/ru/check-solana-token-before-buying/',
+      'Telegram GRAM wallet':'/ru/telegram-gram-wallet/'
+    };
+    I.forEach(function(row){if(RU_PAGE[row[1]])row[3]=RU_PAGE[row[1]]});
     var RU={
       'Wallet X-ray':['Бесплатные инструменты','Рентген кошелька','Проверка кошелька только для чтения','рентген скан адрес проверка'],
       'Token Check':['Бесплатные инструменты','Проверка токена','Проверить токен до обмена','токен ликвидность права'],
