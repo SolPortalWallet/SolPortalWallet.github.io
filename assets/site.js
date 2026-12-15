@@ -308,3 +308,14 @@
   var primary=list.length?String(list[0]||''):'';
   if(/^ru\b/i.test(primary))offer.hidden=false;
 })();
+
+/* Dragon reacts to the real scan field; submission is never delayed or intercepted. */
+(function(){
+  var dragon=document.querySelector('.hero-dragon');
+  var form=document.querySelector('.xr-form');
+  if(!dragon||!form)return;
+  form.addEventListener('focusin',function(){dragon.classList.add('is-awake')});
+  form.addEventListener('focusout',function(){dragon.classList.remove('is-awake')});
+  form.addEventListener('input',function(){dragon.classList.add('is-awake')});
+  form.addEventListener('submit',function(){dragon.classList.add('is-scanning')});
+})();

@@ -782,3 +782,20 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
 .mlang .lang a{min-width:68px;height:44px;padding:0 16px;font-size:12px}
 @media(max-width:960px){.links{gap:6px}.bar .lang{display:none}}
 @media(max-width:420px){.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
+
+/* Dragon over the X-ray scan (Dec 15 2026): CSS motion only, no delay or fake progress. */
+.hero-dragon{position:relative;isolation:isolate;width:100%;height:232px;margin:14px 0 10px;overflow:hidden;border:1px solid rgba(224,184,106,.42);border-radius:22px;background:#050403;box-shadow:inset 0 1px 0 rgba(255,235,190,.16),0 22px 54px -28px rgba(0,0,0,.95)}
+.hero-dragon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:brightness(1.12) saturate(1.05);transform:scale(1.035);animation:dragon-breathe 7s ease-in-out infinite;will-change:transform}
+.hero-dragon::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(5,4,3,.05),transparent 45%,rgba(5,4,3,.58)),radial-gradient(70% 90% at 62% 62%,transparent 45%,rgba(5,4,3,.42))}
+.dragon-fire{position:absolute;z-index:1;left:6%;top:50%;width:30%;height:38%;pointer-events:none;opacity:.62;filter:blur(7px);transform-origin:18% 45%;background:radial-gradient(closest-side at 22% 48%,rgba(255,240,189,.95),rgba(240,176,62,.72) 28%,rgba(190,92,18,.34) 58%,transparent 76%);clip-path:polygon(0 42%,38% 28%,72% 38%,100% 52%,70% 68%,34% 76%,0 62%);animation:dragon-fire 2.8s ease-in-out infinite}
+.dragon-embers{position:absolute;z-index:3;inset:auto 0 0;height:62%;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,214,130,.95) 1px,transparent 1.8px),radial-gradient(circle,rgba(224,184,106,.7) 1px,transparent 1.7px);background-size:73px 57px,109px 83px;background-position:8px 42px,38px 12px;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:dragon-embers 5.5s linear infinite}
+.hero-dragon.is-awake .dragon-fire{opacity:.78;animation-duration:1.15s}
+.hero-dragon.is-scanning .dragon-fire{opacity:1;animation-duration:.55s}
+.hero-dragon.is-scanning img{animation-duration:2.2s}
+@keyframes dragon-breathe{0%,100%{transform:scale(1.035) translateY(0)}50%{transform:scale(1.065) translateY(-5px)}}
+@keyframes dragon-fire{0%,100%{transform:scale(.82,.78) rotate(-1deg)}45%{transform:scale(1.08,1.05) rotate(1.5deg)}70%{transform:scale(.96,.9) rotate(-2deg)}}
+@keyframes dragon-embers{from{background-position:8px 58px,38px 70px}to{background-position:8px 1px,38px -13px}}
+@media(max-width:640px){.hero-dragon{height:188px;border-radius:20px}.hero-dragon img{object-position:50% 34%}}
+@media(prefers-reduced-motion:reduce){.hero-dragon img,.dragon-fire,.dragon-embers{animation:none!important}.dragon-embers{display:none}.dragon-fire{opacity:.28}}
+.xray-example img{width:94px;height:104px}
+@media(max-width:420px){.xray-example img{width:88px;height:98px}}
