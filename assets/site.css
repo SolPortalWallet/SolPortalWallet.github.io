@@ -102,8 +102,8 @@ button{font:inherit}
 @media(max-width:960px){
   .links .dd,.links>a.l,.links>.btn{display:none}
   .burger{display:grid}
-  .mobile{display:block;overflow:hidden;max-height:0;transition:max-height .3s ease}
-  .nav.open .mobile{max-height:85vh;overflow:auto;border-top:1px solid var(--line)}
+  .mobile{display:block;overflow:hidden;max-height:0;visibility:hidden;transition:max-height .3s ease,visibility 0s .3s}
+  .nav.open .mobile{max-height:85vh;overflow:auto;visibility:visible;transition:max-height .3s ease,visibility 0s;border-top:1px solid var(--line)}
   .mobile .wrap{padding-top:8px;padding-bottom:24px}
   .mgroup{border-bottom:1px solid var(--line)}
   .mgroup>button{width:100%;background:none;border:0;color:var(--txt);font-size:17px;font-weight:600;padding:16px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
@@ -343,7 +343,7 @@ button{font:inherit}
 .qs-pop a b{font-weight:600;font-size:14px}.qs-pop a span{font-size:12.5px;color:var(--mut)}
 .qs-pop .qs-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:8px 12px 4px}
 .qs-pop .qs-none{padding:12px;color:var(--mut);font-size:13.5px}
-@media(max-width:960px){.nav .bar{position:relative}.qs{position:static;margin:0 10px;max-width:none}.qs-pop{top:calc(100% - 4px);left:12px;right:12px;min-width:0}}
+@media(max-width:960px){.nav .bar{position:relative}.nav .brand{flex:none}.qs{position:static;margin:0 10px;max-width:none}.qs-pop{top:calc(100% + 8px);left:12px;right:12px;min-width:0;max-height:min(400px,calc(100vh - 88px));max-height:min(400px,calc(100dvh - 88px))}}
 @media(max-width:420px){.qs input{font-size:16px;height:40px;padding-left:32px}.qs input::placeholder{font-size:13.5px}.qs-i{margin:0 -26px 0 10px}.brand{font-size:17px}.nav .bar{gap:0}}
 
 /* Hero headline: keep "SOL you can reclaim." together */
@@ -775,5 +775,27 @@ html.reveal-ready .reveal.reveal-in{opacity:1;transform:none}
 .lang-offer a{display:inline-flex;align-items:center;background:linear-gradient(180deg,#efcd82,#d3a14c);color:#160f04;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .lang-offer button{background:transparent;color:#e2bb68;border:1px solid rgba(226,187,104,.5)}
 html[lang="ru"] .eyebrow{letter-spacing:.04em}
-@media(max-width:960px){.links{gap:6px}}
-@media(max-width:420px){.lang{margin-left:6px;height:44px}.lang a{height:38px;padding:0 7px;min-width:32px}.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
+/* Mobile: language lives at the top of the menu, so the header is brand, search, burger. */
+.mlang{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:12px 0;border-bottom:1px solid var(--line)}
+.mlang>span{font-size:17px;font-weight:600;color:var(--txt)}
+.mlang .lang{margin:0;height:50px;padding:2px}
+.mlang .lang a{min-width:68px;height:44px;padding:0 16px;font-size:12px}
+@media(max-width:960px){.links{gap:6px}.bar .lang{display:none}}
+@media(max-width:420px){.hero-platforms .pill-muted{white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px}}
+
+/* Dragon over the X-ray scan (Dec 15 2026): CSS motion only, no delay or fake progress. */
+.hero-dragon{position:relative;isolation:isolate;width:100%;height:232px;margin:14px 0 10px;overflow:hidden;border:1px solid rgba(224,184,106,.42);border-radius:22px;background:#050403;box-shadow:inset 0 1px 0 rgba(255,235,190,.16),0 22px 54px -28px rgba(0,0,0,.95)}
+.hero-dragon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:brightness(1.12) saturate(1.05);transform:scale(1.035);animation:dragon-breathe 7s ease-in-out infinite;will-change:transform}
+.hero-dragon::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(5,4,3,.05),transparent 45%,rgba(5,4,3,.58)),radial-gradient(70% 90% at 62% 62%,transparent 45%,rgba(5,4,3,.42))}
+.dragon-fire{position:absolute;z-index:1;left:6%;top:50%;width:30%;height:38%;pointer-events:none;opacity:.62;filter:blur(7px);transform-origin:18% 45%;background:radial-gradient(closest-side at 22% 48%,rgba(255,240,189,.95),rgba(240,176,62,.72) 28%,rgba(190,92,18,.34) 58%,transparent 76%);clip-path:polygon(0 42%,38% 28%,72% 38%,100% 52%,70% 68%,34% 76%,0 62%);animation:dragon-fire 2.8s ease-in-out infinite}
+.dragon-embers{position:absolute;z-index:3;inset:auto 0 0;height:62%;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,214,130,.95) 1px,transparent 1.8px),radial-gradient(circle,rgba(224,184,106,.7) 1px,transparent 1.7px);background-size:73px 57px,109px 83px;background-position:8px 42px,38px 12px;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:dragon-embers 5.5s linear infinite}
+.hero-dragon.is-awake .dragon-fire{opacity:.78;animation-duration:1.15s}
+.hero-dragon.is-scanning .dragon-fire{opacity:1;animation-duration:.55s}
+.hero-dragon.is-scanning img{animation-duration:2.2s}
+@keyframes dragon-breathe{0%,100%{transform:scale(1.035) translateY(0)}50%{transform:scale(1.065) translateY(-5px)}}
+@keyframes dragon-fire{0%,100%{transform:scale(.82,.78) rotate(-1deg)}45%{transform:scale(1.08,1.05) rotate(1.5deg)}70%{transform:scale(.96,.9) rotate(-2deg)}}
+@keyframes dragon-embers{from{background-position:8px 58px,38px 70px}to{background-position:8px 1px,38px -13px}}
+@media(max-width:640px){.hero-dragon{height:188px;border-radius:20px}.hero-dragon img{object-position:50% 34%}}
+@media(prefers-reduced-motion:reduce){.hero-dragon img,.dragon-fire,.dragon-embers{animation:none!important}.dragon-embers{display:none}.dragon-fire{opacity:.28}}
+.xray-example img{width:94px;height:104px}
+@media(max-width:420px){.xray-example img{width:88px;height:98px}}
