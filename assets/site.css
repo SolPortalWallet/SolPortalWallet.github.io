@@ -843,3 +843,18 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
  .xray-example.hero-dragon .dragon-fire{top:74px}
  .hero-clean .h1{font-size:clamp(52px,5.6vw,72px)}
 }
+
+/* Real dragon video (Joe, Dec 15 2026): take 2 creature replaces CSS statue/fire.
+   Poster paints first; video is lazy, decorative and never blocks the scan or card tap. */
+.xray-example.hero-dragon .dragon-poster,.xray-example.hero-dragon .dragon-video{position:absolute;z-index:1;top:0;left:0;width:100%;height:308px;object-fit:cover;object-position:50% 32%;pointer-events:none}
+.xray-example.hero-dragon .dragon-video{opacity:0;transition:opacity .35s}
+.xray-example.hero-dragon .dragon-video.is-playing{opacity:1}
+.xray-example.hero-dragon::after{background:linear-gradient(to bottom,transparent 58%,rgba(5,4,3,.62))}
+@media(max-width:640px){
+ .xray-example.hero-dragon{padding-top:calc(52.57% - 12px)}
+ .xray-example.hero-dragon .dragon-poster,.xray-example.hero-dragon .dragon-video{height:auto;aspect-ratio:700/368;object-fit:fill}
+}
+@media(min-width:901px){
+ .xray-example.hero-dragon .dragon-poster,.xray-example.hero-dragon .dragon-video{height:258px}
+}
+@media(prefers-reduced-motion:reduce){.xray-example.hero-dragon .dragon-video{display:none}}

@@ -309,13 +309,29 @@
   if(/^ru\b/i.test(primary))offer.hidden=false;
 })();
 
-/* Dragon reacts to the real scan field; submission is never delayed or intercepted. */
+/* Scan submit is never delayed or intercepted. */
 (function(){
-  var dragon=document.querySelector('.hero-dragon');
   var form=document.querySelector('.xr-form');
-  if(!dragon||!form)return;
-  form.addEventListener('focusin',function(){dragon.classList.add('is-awake')});
-  form.addEventListener('focusout',function(){dragon.classList.remove('is-awake')});
-  form.addEventListener('input',function(){dragon.classList.add('is-awake')});
-  form.addEventListener('submit',function(){dragon.classList.add('is-scanning');var w=form.querySelector('[data-wallet-scan]');if(w)w.name='address'}); /* field is not named address in the page: iOS read name=address as a home address and offered AutoFill Contact despite autocomplete=off; restore the app query param only on submit */
+  if(form)form.addEventListener('submit',function(){var w=form.querySelector('[data-wallet-scan]');if(w)w.name='address'}); /* field is not named address in the page: iOS read name=address as a home address and offered AutoFill Contact despite autocomplete=off; restore the app query param only on submit */
+})();
+
+/* Decorative dragon video: poster-safe. Reduced motion or Data Saver never fetches it;
+   autoplay refusal (for example Low Power) leaves the poster, never blank or controls. */
+(function(){
+  var v=document.querySelector('video.dragon-video');
+  if(!v)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
+  var inView=false;
+  function play(){
+    if(!inView||document.hidden)return;
+    if(!v.src)v.src=v.dataset.src;
+    var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  }
+  v.addEventListener('playing',function(){v.classList.add('is-playing')});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play()});
+  if(!('IntersectionObserver' in window)){inView=true;play();return}
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){inView=e.isIntersecting;if(inView)play();else v.pause()});
+  },{rootMargin:'120px 0px'}).observe(v);
 })();
