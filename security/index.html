@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://solportalwallet.com/security/"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:site_name" content="SolPortal"><meta property="og:url" content="https://solportalwallet.com/security/"><meta property="og:title" content="SolPortal Security Overview"><meta property="og:description" content="How SolPortal handles keys, signing, data and third parties, checked against our own code. A self-review, not an audit."><meta property="og:image" content="https://solportalwallet.com/og-v2.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@solportalwallet"><meta name="twitter:title" content="SolPortal Security Overview"><meta name="twitter:description" content="How SolPortal handles keys, signing, data and third parties, checked against our own code. A self-review, not an audit."><meta name="twitter:image" content="https://solportalwallet.com/og-v2.jpg">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "SolPortal Security Overview", "description": "How SolPortal handles keys, signing, data and third parties, checked against our own code. A self-review, not an audit.", "url": "https://solportalwallet.com/security/", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "SolPortal"}, "publisher": {"@type": "Organization", "name": "SolPortal", "logo": {"@type": "ImageObject", "url": "https://solportalwallet.com/logo.jpg"}}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "SolPortal Security Overview", "description": "How SolPortal handles keys, signing, data and third parties, checked against our own code. A self-review, not an audit.", "url": "https://solportalwallet.com/security/", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "SolPortal"}, "publisher": {"@type": "Organization", "name": "SolPortal", "logo": {"@type": "ImageObject", "url": "https://solportalwallet.com/logo.jpg"}}}]</script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <div class="promo" role="region" aria-label="Announcements"><div class="promo-track">
  <a class="pslide p1" href="/contest/"><span class="pcard" aria-hidden="true"><i></i></span><b>Card design contest</b><span class="pl"> Design the next SolPortal card.</span> Enter by Dec 31, 2026<span class="parr" aria-hidden="true">&rarr;</span></a>
@@ -33,10 +33,10 @@
 <div class="crumbs"><a href="/">Home</a><span>/</span>Security</div>
 <div class="kicker">Security</div><h1>Security <em>overview</em></h1>
 <p class="lead">How SolPortal handles your keys, what it signs, and what data goes where, checked against our own code.</p>
-<div class="meta">Last reviewed December 7, 2026</div>
+<div class="meta">Full internal static audit December 12, 2026 &middot; dependencies, headers and third parties rechecked December 15, 2026</div>
 </div></div>
 <div class="article article-body">
-<div class="box article-cta"><b>This is a self-review, not an audit.</b> It was written by the people who build SolPortal and checked against the public source code. No independent firm has reviewed SolPortal. The full version, with file and line references for each claim, is <a href="https://github.com/SolPortalWallet/solportal-wallet/blob/main/SECURITY.md" target="_blank" rel="noopener"><code>SECURITY.md on GitHub</code></a>.</div>
+<div class="box article-cta"><b>This is a self-review, not an audit.</b> It was written by the people who build SolPortal and checked against the public source code. No independent firm has reviewed SolPortal. The last full internal static audit was December 12, 2026 (0 Critical, 0 High, 13 Medium, about 55 Low; the beta caps stay). Dependencies, live headers and the third-party list below were rechecked December 15, 2026 against app commit <code>ff2981e</code>; that narrower recheck is not a new full audit. The full version, with file and line references for each claim, is <a href="https://github.com/SolPortalWallet/solportal-wallet/blob/main/SECURITY.md" target="_blank" rel="noopener"><code>SECURITY.md on GitHub</code></a>.</div>
 
 <h2>What this means for you</h2>
 <ul>
@@ -66,7 +66,8 @@
 <tr><td>Cross-chain SOL deposit</td><td>1 SOL</td></tr>
 <tr><td>Send GRAM / TON Connect payment</td><td>75 GRAM</td></tr>
 <tr><td>Send USDT on TON</td><td>50 USDT</td></tr>
-<tr><td>Telegram Market buy</td><td>25 GRAM; fixed per-coin caps on sells</td></tr>
+<tr><td>Telegram Market trade</td><td>25 GRAM cap per Market trade; fixed per-coin caps on sells too</td></tr>
+<tr><td>GRAM staking</td><td>25 GRAM per stake</td></tr>
 </tbody></table>
 <p>Telegram is TON-first, with Solana in-app under Assets. The TON Connect wallet-list application is in review, not approved or listed. No mainnet Market fill is claimed here.</p>
 <p>If a transaction's value can't be priced, it is refused rather than let through.</p>
@@ -74,23 +75,32 @@
 <h2>What we collect, and what we don't</h2>
 <ul>
 <li><b>Never:</b> your recovery phrase, private keys or password. SolPortal has no accounts or sign-in.</li>
-<li><b>Public data the features need:</b> your public address and token list when loading balances, prices and history, and signed transactions we pass on to the Solana network.</li>
+<li><b>Public data the features need:</b> your public address and token list when loading balances, prices and history, and signed transactions we pass on to the Solana or TON network.</li>
 <li><b>Your IP address,</b> for rate limiting, plus standard request logs at our host.</li>
 <li><b>Crash reports</b> (error message and page path) in our server logs.</li>
+<li><b>Only if you opt in to Weekly Checkup:</b> the public Solana address you give, your Telegram chat id, and derived grades and counts, kept until you stop it or 90 days untouched.</li>
 <li><b>Support:</b> if you escalate a chat, your question, the contact you give and your public address are emailed to our inbox.</li>
 </ul>
 <p>The wallet web app uses Vercel Web Analytics for cookieless page-view stats. It has no ad trackers, and your keys and recovery phrase are never sent to any server. The browser extension has no analytics.</p>
 
 <h2>Third parties</h2>
+<p>Rechecked December 15, 2026 from the app code and content-security policy at commit <code>ff2981e</code>. Unless a row says your browser, the call is made by our server, so that provider sees our server rather than your IP address. No provider receives your recovery phrase, private keys, password or master key.</p>
 <table><thead><tr><th>Service</th><th>What it receives</th></tr></thead><tbody>
-<tr><td>Helius (Solana RPC and data)</td><td>Public addresses and signed transactions, through our server</td></tr>
-<tr><td>Jupiter (swaps)</td><td>Token pair, amount and your public address, through our server</td></tr>
-<tr><td>Instaswap (cross-chain)</td><td>Amount, the destination address you enter, your Solana address for refunds, and your IP address</td></tr>
-<tr><td>Price and market data (CoinGecko, DexScreener and similar)</td><td>Token addresses, from our server</td></tr>
-<tr><td>Telegram</td><td>Its own signed launch data, checked by our server</td></tr>
-<tr><td>Vercel (hosting and Web Analytics)</td><td>Standard request data, and cookieless page-view stats from the web app</td></tr>
-<tr><td>Tawk.to (chat widget on this info site)</td><td>Standard chat widget data when the widget loads</td></tr>
-<tr><td>dApps you connect to</td><td>Your public address, and anything you choose to sign</td></tr>
+<tr><td>Helius, and public Solana RPC where the code uses it as a fallback or for devnet</td><td>Public addresses, mints and signed Solana transactions, through our server</td></tr>
+<tr><td>Jupiter (Solana swaps and market data)</td><td>Token pair, amount, slippage and your public address for a swap, through our server</td></tr>
+<tr><td>Toncenter (TON data and broadcast)</td><td>Public TON addresses, jetton, gift and pool reads, and signed TON transactions you choose to send, through our server. DeDust pool data is read on-chain this way</td></tr>
+<tr><td>STON.fi (quote simulation)</td><td>Coin, pool, amount and slippage, through our server; not your wallet address</td></tr>
+<tr><td>Instaswap (cross-chain, when that deployment is configured)</td><td>Amount, the destination address you enter, your Solana address for refunds, and your IP address</td></tr>
+<tr><td>Price, market and staking data: CoinGecko, GeckoTerminal, DexScreener, DefiLlama, Drift, Coinbase Exchange public candles, Sanctum, Marinade, SolBlaze and Stakewiz</td><td>Token, pool or market identifiers, from our server</td></tr>
+<tr><td>News feeds: Cointelegraph, Decrypt, CoinDesk and The Defiant</td><td>A feed request from our server; no wallet address</td></tr>
+<tr><td>PublicNode (Ethereum and BNB Chain) and mempool.space (Bitcoin)</td><td>The public address being checked, through our server</td></tr>
+<tr><td>GitHub (public phishing blocklist) and token or NFT image hosts</td><td>A blocklist or image request from our server; image art is proxied so the image host does not get your IP address</td></tr>
+<tr><td>Telegram and the TON Connect bridge (connect.ton.org)</td><td>Telegram launch and bot data checked by our server. Your browser talks to the TON Connect bridge, which sees your IP address, client ids and encrypted messages</td></tr>
+<tr><td>Upstash Redis, when configured</td><td>Rate-limit keys that can include your IP address (IPv6 grouped by /64), market caches, cross-chain swap records, anonymous daily bot counts, and Weekly Checkup data only if you opt in</td></tr>
+<tr><td>Resend or FormSubmit</td><td>An escalated support message, the contact you give and your public address</td></tr>
+<tr><td>Vercel (wallet hosting and Web Analytics)</td><td>Standard request data, and cookieless page-view stats from the web app. A public address or mint in a page query string may be in a URL the host or analytics sees</td></tr>
+<tr><td>Tawk.to (chat widget on this info site only)</td><td>Standard chat widget data when the widget loads; it is not on the wallet origin</td></tr>
+<tr><td>dApps you open or connect to</td><td>Your browser loads the dApp, so it sees your IP address; it gets your public address only once you connect, and anything you choose to sign</td></tr>
 </tbody></table>
 
 <h2>Incinerator</h2>
@@ -102,15 +112,15 @@
 </ul>
 
 <h2>Web security headers</h2>
-<p>Checked December 7, 2026:</p>
+<p>Live response headers checked December 15, 2026 on the wallet home page, Wallet X-ray and an API route, and on this site's home and security pages. Mozilla Observatory grades below are the latest scans read in this recheck for each exact host; headers are only one part of security, not a wallet audit.</p>
 <table><thead><tr><th>Site</th><th>Result</th></tr></thead><tbody>
-<tr><td>app.solportalwallet.com (the wallet)</td><td>Content-Security-Policy, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy and Permissions-Policy all set. Mozilla Observatory A+ (12 of 12 tests).</td></tr>
-<tr><td>solportalwallet.com (this info site)</td><td>No security headers: GitHub Pages doesn't let us set them. Mozilla Observatory D. HTTP redirects to HTTPS. This site holds no wallet or keys.</td></tr>
+<tr><td>app.solportalwallet.com (the wallet)</td><td>Content-Security-Policy, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy and Permissions-Policy all set. Mozilla Observatory A+ (110, 12 of 12 tests). Server-rendered wallet pages use a per-request script nonce; static and API responses keep the edge policy.</td></tr>
+<tr><td>solportalwallet.com (this info site)</td><td>No security headers: GitHub Pages doesn't let us set them. Mozilla Observatory D (30, 8 of 12 tests). HTTP redirects to HTTPS. This site holds no wallet or keys.</td></tr>
 </tbody></table>
-<p>The browser extension asks only for <code>storage</code> and <code>alarms</code> permissions and can only reach our own API and Solana devnet.</p>
+<p>The shipped Chrome extension 0.2.8 package was checked in this recheck: it asks only for <code>storage</code> and <code>alarms</code> permissions, its host permissions are only our own API and Solana devnet, and it injects a wallet-discovery content script on HTTPS pages.</p>
 
 <h2>Dependencies</h2>
-<p><code>npm audit</code> on December 7, 2026 found 0 known vulnerabilities (critical, high, moderate or low) in the wallet app and extension, production and development packages included. That means no known published issues on that date, not that the code has no bugs. Every code change is checked again for known high and critical issues and for leaked secrets. One low-severity advisory is open in the experimental post-quantum vault code (Rust), which is not deployed.</p>
+<p>On December 15, 2026, CI on the exact code tree now at app commit <code>ff2981e</code> ran <code>npm audit --audit-level=high</code> over the one lockfile covering the wallet app and extension, and it passed: no known high or critical published advisories at that time. This recheck did not obtain a fresh moderate and low count, so we do not claim zero at every level. <code>npm audit</code> only finds known published advisories, not every bug. The same CI run passed a gitleaks history scan with one documented historical preview credential baselined by fingerprint in <code>SECURITY.md</code>; that is not a claim that no credential was ever committed. The experimental Rust post-quantum vault is not covered by <code>npm audit</code>, no <code>cargo audit</code> was run in this recheck, and it is not deployed.</p>
 
 <h2>Known limitations</h2>
 <ul>
