@@ -878,3 +878,6 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
  .also-grid,.also-tools{grid-template-columns:1fr}
  .also-grid .feature{padding:22px}
 }
+
+/* Queue 26: existing cross-chain art was nearly black under the bento fade. */
+.bento .spb.art-xchain .spb-art{opacity:.95 !important;filter:brightness(2) contrast(.95) saturate(1.15);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 88%);mask-image:linear-gradient(to bottom,#000 55%,transparent 88%)}
