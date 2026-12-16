@@ -216,10 +216,10 @@
       return{label:'Add to iPhone Home Screen',href:'#install',note:'Safari steps, no app store needed.'};
     }
     if(/Android/i.test(ua)){
-      if(/Firefox/i.test(ua))return{label:'Open the web wallet',href:APP,note:'The Firefox extension is in review.'};
+      if(/Firefox/i.test(ua))return{label:'Open the web wallet',href:APP,note:''};
       return{label:'Install on Android',href:'#install',note:'Home Screen steps, no app store needed.'};
     }
-    if(/Firefox\//i.test(ua))return{label:'Open the web wallet',href:APP,note:'The Firefox extension is in review.'};
+    if(/Firefox\//i.test(ua))return{label:'Open the web wallet',href:APP,note:''};
     if(/(Chrome|Chromium)\//i.test(ua)&&!/Edg\//i.test(ua))return{label:'Install the Chrome extension',href:CHROME,note:'Or keep using the web wallet.'};
     return{label:'Open the web wallet',href:APP,note:''};
   }
