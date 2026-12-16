@@ -858,3 +858,22 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
  .xray-example.hero-dragon .dragon-poster,.xray-example.hero-dragon .dragon-video{height:258px}
 }
 @media(prefers-reduced-motion:reduce){.xray-example.hero-dragon .dragon-video{display:none}}
+
+/* Homepage reorder (Joe approved Dec 15 2026): one door, actions first. */
+.hero-clean .grid{grid-template-columns:minmax(0,760px);justify-content:center}
+.feature-text{grid-template-columns:minmax(0,680px);justify-content:center;padding:var(--s6) 0}
+.feature-text .text{max-width:680px}
+.also-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.also-grid .feature{display:block;padding:28px;border:1px solid var(--line2);border-radius:var(--r-lg,24px);background:var(--surface)}
+.also-grid .feature .h2{font-size:30px}
+.also-grid .feature p{font-size:16px}
+.also-tools{grid-template-columns:1fr 1fr;margin-top:18px}
+.custody-details summary{cursor:pointer;min-height:44px}
+.custody-details summary h3{display:inline}
+@media(max-width:640px){
+ .trust ul{grid-template-columns:1fr 1fr;gap:14px}
+ .trust li{align-items:flex-start}
+ .trust span{font-size:13px;line-height:1.4}
+ .also-grid,.also-tools{grid-template-columns:1fr}
+ .also-grid .feature{padding:22px}
+}
