@@ -801,11 +801,33 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
 @media(max-width:420px){.xray-example .dragon-medal{width:88px;height:98px}}
 
 /* One dragon card (Dec 15 2026): example result lives in the dragon, scan comes up sooner. */
-.xray-example.hero-dragon{display:block;height:auto;margin:16px 0 2px;padding:150px 10px 10px}
-.xray-example.hero-dragon .dragon-art{inset:0 0 auto;height:240px;object-position:50% 34%}
+.xray-example.hero-dragon{display:block;height:auto;margin:16px 0 2px;padding:218px 10px 10px}
+.xray-example.hero-dragon .dragon-art{inset:0 0 auto;height:308px;object-position:50% 38%}
 .xray-example.hero-dragon::after{background:linear-gradient(to bottom,rgba(5,4,3,.04),transparent 34%,rgba(5,4,3,.72) 78%)}
-.xray-example.hero-dragon .dragon-fire{top:44px;height:92px}
+.xray-example.hero-dragon .dragon-fire{top:96px;height:96px}
 .dragon-example{position:relative;z-index:4;display:flex;align-items:center;gap:13px;padding:10px 13px 10px 10px;text-align:left;background:linear-gradient(135deg,rgba(26,21,13,.92),rgba(8,7,5,.94) 46%);border:1px solid rgba(224,184,106,.38);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,235,190,.14),0 14px 34px -18px rgba(0,0,0,.95)}
 .dragon-example-copy{min-width:0}
-.xray-example .dragon-example .dragon-medal{width:82px;height:92px}
-@media(max-width:640px){.xray-example.hero-dragon{height:auto;padding:112px 8px 8px}.xray-example.hero-dragon .dragon-art{height:172px;object-position:50% 30%}.xray-example.hero-dragon .dragon-fire{top:34px;height:76px}.dragon-example{gap:11px;padding:9px 11px 9px 9px;border-radius:15px}.xray-example .dragon-example .dragon-medal{width:74px;height:83px}.xray-example strong{font-size:20px}}
+.xray-example .dragon-example .dragon-medal{width:70px;height:79px}
+@media(max-width:640px){.xray-example.hero-dragon{height:auto;padding:194px 8px 8px}.xray-example.hero-dragon .dragon-art{height:254px;object-position:50% 36%}.xray-example.hero-dragon .dragon-fire{top:82px;height:80px}.dragon-example{gap:11px;padding:9px 11px 9px 9px;border-radius:15px}.xray-example .dragon-example .dragon-medal{width:64px;height:72px}.xray-example strong{font-size:20px}}
+
+/* Fire fix (Joe, Dec 15): dragon faces left; old blurred gold gradient ran right into the
+   bright body under the shade, so no fire read on iPhone. Real sprite, left from mouth. */
+.xray-example.hero-dragon .dragon-art{width:116%;left:15%;right:auto}
+.xray-example.hero-dragon .dragon-fire{z-index:3;left:-3%;width:31%;opacity:.95;filter:none;clip-path:none;mix-blend-mode:screen;transform-origin:100% 55%;background:url(/assets/dragon-fire.svg) center/100% 100% no-repeat}
+.xray-example.hero-dragon.is-awake .dragon-fire{opacity:1;left:-9%;width:37%;animation-duration:.7s}
+.xray-example.hero-dragon.is-scanning .dragon-fire{opacity:1;animation-duration:.4s}
+@media(prefers-reduced-motion:reduce){.xray-example.hero-dragon .dragon-fire{animation:none!important;opacity:.5}}
+
+/* Fire movement (Joe bar: mouth origin, visibly flicker, not a scaling still or laser).
+   Three screen-blended layers of the same sprite cross-fade, flip and skew at different
+   rates so the silhouette actually changes; embers stream left from the mouth. */
+.xray-example.hero-dragon .dragon-fire{left:-6%;width:30%;animation:fire-lick .9s ease-in-out infinite}
+.xray-example.hero-dragon .dragon-fire::before,.xray-example.hero-dragon .dragon-fire::after{content:"";position:absolute;inset:0;pointer-events:none}
+.xray-example.hero-dragon .dragon-fire::before{background:url(/assets/dragon-fire.svg) center/100% 100% no-repeat;mix-blend-mode:screen;transform-origin:100% 55%;animation:fire-lick2 .63s ease-in-out infinite}
+.xray-example.hero-dragon .dragon-fire::after{inset:-18% -6% -10% -22%;background-image:radial-gradient(circle,rgba(255,220,150,1) 1.4px,transparent 2.4px),radial-gradient(circle,rgba(255,170,60,.95) 1.1px,transparent 2px);background-size:47px 31px,71px 43px;animation:fire-embers .8s linear infinite}
+.xray-example.hero-dragon.is-awake .dragon-fire{left:-12%;width:36%;animation-duration:.55s}
+@keyframes fire-lick{0%,100%{transform:scale(.9,.82) rotate(-2deg) skewY(2deg);opacity:.88}18%{transform:scale(1.06,1.12) rotate(1deg) skewY(-3deg);opacity:1}37%{transform:scale(.96,.9) rotate(3deg) skewY(1deg);opacity:.92}55%{transform:scale(1.1,1.02) rotate(-1deg) skewY(-2deg);opacity:1}74%{transform:scale(.93,1.15) rotate(2deg) skewY(3deg);opacity:.9}88%{transform:scale(1.04,.86) rotate(-3deg);opacity:.97}}
+@keyframes fire-lick2{0%,100%{transform:scale(1.05,-.9) rotate(2deg);opacity:.15}25%{transform:scale(.92,-1.1) rotate(-2deg);opacity:.75}50%{transform:scale(1.1,-.82) rotate(1deg);opacity:.25}75%{transform:scale(.97,-1.05) rotate(-3deg);opacity:.65}}
+@keyframes fire-embers{from{background-position:46px 8px,70px 30px;opacity:.95}to{background-position:-1px 2px,-1px 18px;opacity:.35}}
+@media(max-width:640px){.xray-example.hero-dragon .dragon-fire{top:88px}}
+@media(prefers-reduced-motion:reduce){.xray-example.hero-dragon .dragon-fire,.xray-example.hero-dragon .dragon-fire::before,.xray-example.hero-dragon .dragon-fire::after{animation:none!important}.xray-example.hero-dragon .dragon-fire::after{display:none}}
