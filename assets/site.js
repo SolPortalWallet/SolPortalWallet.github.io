@@ -11,9 +11,11 @@
   document.addEventListener('click',function(){closeAll(null)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
   var nav=document.getElementById('nav'),bg=document.querySelector('.burger');
-  if(bg){bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',String(o))})}
+  function syncChat(){var api=window.Tawk_API;if(!api||!nav)return;try{if(nav.classList.contains('open')){if(api.hideWidget)api.hideWidget()}else if(document.querySelector('.xr-form')){window.dispatchEvent(new Event('resize'))}else if(api.showWidget)api.showWidget()}catch(e){}}
+  window.Tawk_API=window.Tawk_API||{};if(!window.Tawk_API.onLoad)window.Tawk_API.onLoad=syncChat;
+  if(bg){bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',String(o));syncChat()})}
   document.querySelectorAll('.mgroup>button').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open')})});
-  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');closeAll(null)})});
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');closeAll(null);syncChat()})});
   var tabs=document.querySelectorAll('.tabs button');
   tabs.forEach(function(b){b.addEventListener('click',function(){
     tabs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
@@ -39,7 +41,7 @@
   ['Wallet','Incinerator','Burn dead coins, get SOL back','#burn','burn rent reclaim close empty spam dust cleanup fees'],
   ['Wallet','Cross-chain swaps','SOL to GRAM and other chains','#cross-chain','bridge gram ton telegram eth btc base convert'],
   ['Wallet','Telegram wallet','TON-first inside Telegram','#telegram','telegram gram ton mini app bot'],
-  ['Wallet','Explore','Open Solana apps safely','#explore','dapps apps browse'],
+  ['Wallet','Explore','Open Solana apps with a check first','#explore','dapps apps browse'],
   ['Wallet','Safety','How your keys stay yours','#safety','security keys password passkey face id caps audit'],
   ['Wallet','Install','Add it to your Home Screen','#install','iphone android safari app download pwa'],
   ['Wallet','FAQ','Fees, caps, keys and recovery','/faq/','fees caps limits cost beta audit help password recovery phrase chrome privacy support'],

@@ -2,7 +2,7 @@
 
 > SolPortal is a free, non-custodial wallet: Solana in the browser and Chrome, TON-first in Telegram. It runs in the browser and installs to the home screen like an app. It has liquid staking in open beta (details below), Jupiter-powered swaps, a one-tap Incinerator that burns spam tokens and reclaims rent SOL, and Wallet X-ray, a free read-only wallet health check.
 
-SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cross-chain swap, 2 SOL of value per Jupiter swap, 0.5 SOL per stake, 0.5 SOL per site approval, 75 GRAM per send, 50 USDT per send, a 25 GRAM cap per Market trade with fixed per-coin sell caps. Not independently audited. Fees by route: 0.85% SolPortal fee on regular Solana swaps involving SOL, USDC or USDT; no SolPortal fee on the Solana liquid-staking screen; 2% of SOL reclaimed with the Incinerator; 0.5% SolPortal fee shown before confirmation on pinned Telegram STON.fi trades where the quote shows it, accruing in STON.fi Vaults; no SolPortal fee on DeDust trades; where GRAM staking is available, no SolPortal staking fee; cross-chain Instaswap quotes show third-party fees and SolPortal may receive a share of Instaswap's fee. Network, pool and provider fees are separate where they apply. No STON.fi mainnet fill or GRAM-staking deployment is claimed. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
+SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cross-chain swap, 2 SOL of value per Jupiter swap, 0.5 SOL per stake, 0.5 SOL per site approval, 75 GRAM per send, 50 USDT per send, Telegram Market buys capped at 25 GRAM; sells require no more than 25 GRAM estimated receive plus fixed per-coin unit caps (the estimate is not a hard settlement limit). Not independently audited. Fees by route: typically 0.85% SolPortal fee on regular Solana swaps involving SOL, USDC or USDT; no SolPortal fee on the Solana liquid-staking screen; 2% of SOL reclaimed with the Incinerator; 0.5% SolPortal fee shown before confirmation on pinned Telegram STON.fi trades where the quote shows it, accruing in STON.fi Vaults; no SolPortal fee on DeDust trades; where GRAM staking is available, no SolPortal staking fee; cross-chain Instaswap quotes show third-party fees and SolPortal may receive a share of Instaswap's fee. Network, pool and provider fees are separate where they apply. No STON.fi mainnet fill or GRAM-staking deployment is claimed. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
 
 ## What SolPortal does
 
@@ -38,8 +38,8 @@ SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cr
 - [Telegram Mini App and bot](https://t.me/SolPortalWalletbot): SolPortal inside Telegram
 - [Card design contest](https://solportalwallet.com/contest/): community art contest for official card skins
 - [Source code](https://github.com/SolPortalWallet/solportal-wallet): source visible for transparency and review
-- [Terms of Service](https://app.solportalwallet.com/terms.html)
-- [Privacy Policy](https://app.solportalwallet.com/privacy.html)
+- [Terms of Service](https://solportalwallet.com/terms/)
+- [Privacy Policy](https://solportalwallet.com/privacy/)
 
 ## Guides
 
