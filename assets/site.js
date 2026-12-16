@@ -317,5 +317,5 @@
   form.addEventListener('focusin',function(){dragon.classList.add('is-awake')});
   form.addEventListener('focusout',function(){dragon.classList.remove('is-awake')});
   form.addEventListener('input',function(){dragon.classList.add('is-awake')});
-  form.addEventListener('submit',function(){dragon.classList.add('is-scanning')});
+  form.addEventListener('submit',function(){dragon.classList.add('is-scanning');var w=form.querySelector('[data-wallet-scan]');if(w)w.name='address'}); /* field is not named address in the page: iOS read name=address as a home address and offered AutoFill Contact despite autocomplete=off; restore the app query param only on submit */
 })();

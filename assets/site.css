@@ -831,3 +831,15 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
 @keyframes fire-embers{from{background-position:46px 8px,70px 30px;opacity:.95}to{background-position:-1px 2px,-1px 18px;opacity:.35}}
 @media(max-width:640px){.xray-example.hero-dragon .dragon-fire{top:88px}}
 @media(prefers-reduced-motion:reduce){.xray-example.hero-dragon .dragon-fire,.xray-example.hero-dragon .dragon-fire::before,.xray-example.hero-dragon .dragon-fire::after{animation:none!important}.xray-example.hero-dragon .dragon-fire::after{display:none}}
+
+/* Homepage cleanup PR A (Dec 15 2026): desktop scan above the fold, no C phone.
+   Phone layout Joe approved is untouched. */
+@media(min-width:901px){
+ .hero-clean{padding:20px 0 64px !important}
+ .hero-clean .stage .device.back{display:none}
+ .hero-clean .stage{min-height:0}
+ .xray-example.hero-dragon{padding-top:168px}
+ .xray-example.hero-dragon .dragon-art{height:258px}
+ .xray-example.hero-dragon .dragon-fire{top:74px}
+ .hero-clean .h1{font-size:clamp(52px,5.6vw,72px)}
+}
