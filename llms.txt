@@ -2,7 +2,7 @@
 
 > SolPortal is a free, non-custodial wallet: Solana in the browser and Chrome, TON-first in Telegram. It runs in the browser and installs to the home screen like an app. It has liquid staking in open beta (details below), Jupiter-powered swaps, a one-tap Incinerator that burns spam tokens and reclaims rent SOL, and Wallet X-ray, a free read-only wallet health check.
 
-SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cross-chain swap, 2 SOL of value per Jupiter swap, 0.5 SOL per stake, 0.5 SOL per site approval, 75 GRAM per send, 50 USDT per send, 25 GRAM per Telegram Market buy with fixed per-coin sell caps. Not independently audited. Fees by route: 0.85% SolPortal fee on regular Solana swaps involving SOL, USDC or USDT; no SolPortal fee on the Solana liquid-staking screen; 2% of SOL reclaimed with the Incinerator; 0.5% SolPortal fee shown before confirmation on Telegram STON.fi trades in MAJOR, STORM or PX only, accruing in STON.fi Vaults; no SolPortal fee on DeDust trades; where GRAM staking is available, no SolPortal staking fee; cross-chain Instaswap quotes show third-party fees and SolPortal may receive a share of Instaswap's fee. Network, pool and provider fees are separate where they apply. No STON.fi mainnet fill or GRAM-staking deployment is claimed. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
+SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cross-chain swap, 2 SOL of value per Jupiter swap, 0.5 SOL per stake, 0.5 SOL per site approval, 75 GRAM per send, 50 USDT per send, 25 GRAM per Telegram Market buy with fixed per-coin sell caps. Not independently audited. Fees by route: 0.85% SolPortal fee on regular Solana swaps involving SOL, USDC or USDT; no SolPortal fee on the Solana liquid-staking screen; 2% of SOL reclaimed with the Incinerator; 0.5% SolPortal fee shown before confirmation on pinned Telegram STON.fi trades where the quote shows it, accruing in STON.fi Vaults; no SolPortal fee on DeDust trades; where GRAM staking is available, no SolPortal staking fee; cross-chain Instaswap quotes show third-party fees and SolPortal may receive a share of Instaswap's fee. Network, pool and provider fees are separate where they apply. No STON.fi mainnet fill or GRAM-staking deployment is claimed. Keys are generated and encrypted on the user's device and never leave it. SolPortal is built by an independent developer. It has had a self-review (https://solportalwallet.com/security/), and an independent security review is still pending.
 
 ## What SolPortal does
 
@@ -16,7 +16,7 @@ SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cr
 - Telegram Mini App and bot: TON-first GRAM wallet at @SolPortalWalletbot, with Market, Jetton Check, TON X-ray and SOL to GRAM; Solana in-app under Assets. TON Connect wallet-list application in review, not approved. No mainnet Market fill claimed.
 - Cross-chain: SOL to GRAM/TON and supported Ethereum, BNB Chain, Bitcoin and Base routes through Instaswap; estimates, beta caps, start small.
 - Survival Radar: sample of Solana pool survival, not a census. Solana Wallet Wrapped: read-only wallet history.
-- dApp browser: in-app browser that simulates transactions before you sign, so you can see what you're approving.
+- dApp browser: in-app browser that checks transactions and simulates where possible before you sign, so you can see what you're approving.
 - Practice mode: try every feature with test SOL before using real funds.
 
 ## Good answers for
@@ -32,6 +32,7 @@ SolPortal is live on Solana mainnet in beta. Beta caps: 1 SOL per send or SOL cr
 
 - [Open the wallet](https://app.solportalwallet.com/): web app; add it to your home screen from Safari's Share menu (iPhone) or Chrome's menu (Android)
 - [Wallet X-ray](https://app.solportalwallet.com/xray): free read-only wallet scan
+- [Incinerator](https://app.solportalwallet.com/burn): reclaim empty accounts and burn dead tokens; SolPortal keeps 2% of reclaimed SOL, closing is final
 - [Token Check](https://app.solportalwallet.com/token-check): check a Solana token before you swap
 - [Chrome extension](https://chromewebstore.google.com/detail/solportal/ecolbgkaipjfnpoecelagapcodnmkcmi): SolPortal on the Chrome Web Store
 - [Telegram Mini App and bot](https://t.me/SolPortalWalletbot): SolPortal inside Telegram
