@@ -881,3 +881,5 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
 
 /* Queue 26: existing cross-chain art was nearly black under the bento fade. */
 .bento .spb.art-xchain .spb-art{opacity:.95 !important;filter:brightness(2) contrast(.95) saturate(1.15);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 88%);mask-image:linear-gradient(to bottom,#000 55%,transparent 88%)}
+
+.spb.art-claim .spb-art{background-image:url(/assets/art-claim.svg);background-size:cover;background-position:center;opacity:.95;animation:none}
