@@ -987,3 +987,21 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
  .cosmos-hero *, .cosmos-hero *::before, .cosmos-hero *::after,
  .cosmos-whats *, .cosmos-whats *::before, .cosmos-whats *::after{animation:none!important;transition:none!important}
 }
+
+/* Mobile Option 2 thumbnail rows (2026-12-26): desktop render unchanged — new
+   mobile elements are display:none above the breakpoint; all layout below
+   lives inside the max-width:700px query only. */
+.cosmos-thumb,.cosmos-short,.cosmos-lede-short,.cosmos-mobile-note{display:none}
+@media(max-width:700px){
+ .cosmos-whats .cosmos-lede{display:none}
+ .cosmos-whats .cosmos-lede-short{display:block;margin:14px 0 0;font-size:16px;line-height:1.55;color:#d8c69c}
+ .cosmos-whats .cosmos-grid{margin-top:28px;gap:14px}
+ .cosmos-whats .cosmos-card{display:grid;grid-template-columns:112px 1fr;column-gap:16px;padding:16px;border-radius:22px;align-items:start}
+ .cosmos-whats .cosmos-card .cosmos-gem{display:none}
+ .cosmos-whats .cosmos-thumb{display:block;grid-row:1/span 2;width:112px;height:168px;object-fit:cover;object-position:top center;border-radius:16px;border:1px solid rgba(224,184,106,.45);background:#0d0904}
+ .cosmos-whats .cosmos-card h3{margin:2px 0 0;font-size:19px;line-height:1.25}
+ .cosmos-whats .cosmos-card .cosmos-long{display:none}
+ .cosmos-whats .cosmos-card .cosmos-short{display:block;margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#d6c49a}
+ .cosmos-whats .cosmos-card .cosmos-short a{display:inline-block;margin-top:10px;color:#ffd21f}
+ .cosmos-whats .cosmos-mobile-note{display:block;margin:22px 0 0;text-align:center;font-size:13px;line-height:1.6;color:#b7a37c}
+}
