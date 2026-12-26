@@ -337,3 +337,75 @@
     es.forEach(function(e){inView=e.isIntersecting;if(inView)play();else v.pause()});
   },{rootMargin:'120px 0px'}).observe(v);
 })();
+
+/* Design 1 Cosmos Portal hero motion: star twinkle/drift + coin nodes on
+   elliptical orbits. Reduced motion draws one still frame and stops. */
+(function(){
+  var canvas=document.querySelector('canvas.cosmos-stars');
+  var scene=document.querySelector('.cosmos-scene');
+  if(!canvas||!scene||!canvas.getContext)return;
+  var ctx=canvas.getContext('2d');
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stars=[],W=0,H=0,t0=performance.now();
+  function seed(){
+    var hero=canvas.parentElement;
+    W=canvas.width=hero.clientWidth;H=canvas.height=hero.clientHeight;
+    stars=[];var n=Math.round(W*H/5200);
+    for(var i=0;i<n;i++){
+      var big=Math.random()<0.06;
+      stars.push({x:Math.random()*W,y:Math.random()*H,
+        r:big?1.6+Math.random()*1.3:0.4+Math.random()*1.0,
+        tw:0.6+Math.random()*2.2,ph:Math.random()*6.283,
+        drift:1.5+Math.random()*4.5,warm:Math.random()<0.72});
+    }
+  }
+  function drawStars(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i],x=(s.x+t*s.drift)%W;
+      var a=0.30+0.70*(0.5+0.5*Math.sin(t*s.tw+s.ph));
+      ctx.beginPath();
+      ctx.fillStyle=s.warm?'rgba(255,224,160,'+a.toFixed(3)+')':'rgba(255,248,232,'+(a*0.85).toFixed(3)+')';
+      if(s.r>1.5){ctx.shadowColor='rgba(255,200,90,.9)';ctx.shadowBlur=9;}else ctx.shadowBlur=0;
+      ctx.arc(x,s.y,s.r,0,6.283);ctx.fill();
+    }
+    ctx.shadowBlur=0;
+  }
+  var coins=[
+    {label:'SOL',rx:.440,ry:.150,speed:.105,off:5.6},
+    {label:'BTC',rx:.440,ry:.150,speed:.105,off:2.6},
+    {label:'ETH',rx:.360,ry:.118,speed:-.135,off:1.2},
+    {label:'BNB',rx:.360,ry:.118,speed:-.135,off:4.2},
+    {label:'GRAM',rx:.280,ry:.088,speed:.175,off:0.2}
+  ];
+  coins.forEach(function(c){
+    var el=document.createElement('div');
+    el.className='cosmos-node';
+    var dot=document.createElement('i');el.appendChild(dot);
+    el.appendChild(document.createTextNode(c.label));
+    scene.appendChild(el);c.el=el;
+  });
+  var ROT=-17*Math.PI/180,cosR=Math.cos(ROT),sinR=Math.sin(ROT);
+  function drawNodes(t){
+    var w=scene.clientWidth,h=scene.clientHeight,cx=.550*w,cy=.335*h;
+    coins.forEach(function(c){
+      var a=c.off+t*c.speed*Math.PI*2*0.55;
+      var ex=Math.cos(a)*c.rx*w,ey=Math.sin(a)*c.ry*h;
+      var x=cx+ex*cosR-ey*sinR,y=cy+ex*sinR+ey*cosR;
+      var depth=0.5+0.5*Math.sin(a),scale=0.78+0.34*depth;
+      c.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%) scale('+scale.toFixed(3)+')';
+      c.el.style.opacity=(0.55+0.45*depth).toFixed(3);
+      c.el.style.zIndex=depth>0.5?4:2;
+    });
+  }
+  function frame(){
+    var t=reduced?0:(performance.now()-t0)/1000;
+    drawStars(t);drawNodes(t);
+    if(!reduced&&!document.hidden)requestAnimationFrame(frame);
+  }
+  seed();frame();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduced)frame();});
+  var rz;window.addEventListener('resize',function(){
+    clearTimeout(rz);rz=setTimeout(function(){seed();frame();},160);
+  });
+})();
