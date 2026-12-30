@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://solportalwallet.com/sitemap.xml
 Disallow: /grant/
+Disallow: /contest/thanks.html
