@@ -1034,3 +1034,6 @@ html[lang="ru"] .eyebrow{letter-spacing:.04em}
  .cosmos-halo{width:280px;height:280px;right:104px}
  .cosmos-phone-home{left:56px;bottom:44px;width:196px}
 }
+
+/* audit 2026-12-30: 44px tap targets for footer and text links */
+footer a,.textlink{display:inline-flex;align-items:center;min-height:44px}
